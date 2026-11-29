@@ -1,10 +1,53 @@
 [bar.default]
 background_opacity = 0.69999998435378075
+capsule = false
+capsule_opacity = 0.74999998323619366
+capsule_thickness = 0.79999998584389687
 center = [ "workspaces" ]
 compositor_blur = false
-start = [ "launcher", "wallpaper", "clock", "active_window" ]
+concave_edge_corners = false
+end = [ "media", "group:g1" ]
+padding = 10
+radius = 10
+radius_top_left = 0
+radius_top_right = 0
+scale = 1.0500000081956387
+start = [ "group:g2", "clock", "active_window" ]
 thickness = 25
 widget_spacing = 9
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "start"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g1"
+    members = [
+        "tray",
+        "notifications",
+        "clipboard",
+        "network",
+        "bluetooth",
+        "volume",
+        "brightness",
+        "battery",
+        "control-center",
+        "session"
+    ]
+    opacity = 0.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g2"
+    members = [ "launcher", "wallpaper" ]
+    opacity = 0.0
+    padding = 6.0
 
 [desktop_widgets]
 schema_version = 2
@@ -140,6 +183,9 @@ polkit_agent = true
 settings_window_translucent = true
 time_format = "{:%-I:%M %p}"
 
+    [shell.animation]
+    speed = 1.1000000163912773
+
     [shell.greeter_sync]
     auto_sync = false
 
@@ -149,16 +195,23 @@ time_format = "{:%-I:%M %p}"
 
     [shell.launcher]
     auto_paste = "off"
+    categories = false
+    category_icons_only = true
+    compact = true
+    layout = "simple"
+    search_position = "top"
+    show_app_actions = true
+    show_session_button = false
 
     [shell.window_switcher]
     style = "grid"
 
 [theme]
-builtin = "Kanagawa"
-community_palette = "Kemuri Koke"
+builtin = "Gruvbox"
+community_palette = "Vesper"
 mode = "dark"
 shell_mode = "dark"
-source = "builtin"
+source = "community"
 wallpaper_scheme = "faithful"
 
     [theme.templates]
@@ -168,14 +221,19 @@ wallpaper_scheme = "faithful"
 [wallpaper]
 directory = "/home/xero/Pictures/wallpapers"
 
+    [wallpaper.automation]
+    enabled = true
+    interval_seconds = 120
+    pause_on_fullscreen = true
+
     [wallpaper.default]
-    path = "/home/xero/Pictures/wallpapers/wallhaven-xe8ggz.jpg"
+    path = "/home/xero/Pictures/wallpapers/wallhaven-g8erq7.jpg"
 
     [wallpaper.last]
-    path = "/home/xero/Pictures/wallpapers/wallhaven-xe8ggz.jpg"
+    path = "/home/xero/Pictures/wallpapers/wallhaven-g8erq7.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/xero/Pictures/wallpapers/wallhaven-xe8ggz.jpg"
+    path = "/home/xero/Pictures/wallpapers/wallhaven-g8erq7.jpg"
 
 [widget.active_window]
 max_length = 400
@@ -194,4 +252,6 @@ title_scroll = "on_hover"
 type = "spacer"
 
 [widget.workspaces]
+active_pill_size = 2.5
 anchor = true
+max_label_chars = 5

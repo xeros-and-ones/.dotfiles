@@ -4,7 +4,7 @@
 hl.on("hyprland.start", function()
 	hl.exec_cmd("/run/current-system/sw/libexec/pam_kwallet_init")
 end)
-hl.on("hyprland.start", function()
+hl.on("config.reloaded", function()
 	if #hl.get_monitors() > 1 then
 		hl.monitor({ output = "eDP-1", disabled = true })
 	end
@@ -333,7 +333,7 @@ hl.window_rule({
 hl.window_rule({
 	match = { class = "dev.noctalia.Noctalia" },
 	float = true,
-	size = "monitor_w*0.5625 monitor_h*0.85",
+	-- size = "monitor_w*0.5625 monitor_h*0.85",
 })
 
 hl.window_rule({
@@ -384,11 +384,22 @@ hl.monitor({
 
 hl.monitor({
 	output = "desc:AU Optronics 0x48EC",
-	disabled = true,
+	-- disabled = true,
 })
 
-hl.workspace_rule({ workspace = "1", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q", default = true, persistent = true })
-hl.workspace_rule({ workspace = "2", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q", persistent = true })
+hl.workspace_rule({
+	workspace = "1",
+	monitor = "desc:BNQ BenQ GW2780 R4N0461001Q",
+	default_name = "web",
+	default = true,
+	persistent = true,
+})
+hl.workspace_rule({
+	workspace = "2",
+	monitor = "desc:BNQ BenQ GW2780 R4N0461001Q",
+	default_name = "code",
+	persistent = true,
+})
 hl.workspace_rule({ workspace = "3", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q", persistent = true })
 hl.workspace_rule({ workspace = "4", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q", persistent = true })
 hl.workspace_rule({ workspace = "5", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q", persistent = true })
