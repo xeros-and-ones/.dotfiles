@@ -216,7 +216,7 @@ wallpaper_scheme = "faithful"
 
     [theme.templates]
     builtin_ids = [ "gtk3", "gtk4", "hyprland", "kitty", "luciole", "qt" ]
-    community_ids = [ "tauon", "hyprtoolkit", "bat", "lazygit", "zellij" ]
+    community_ids = [ "tauon", "pywalfox", "hyprtoolkit", "bat", "lazygit", "zellij" ]
 
 [wallpaper]
 directory = "/home/xero/Pictures/wallpapers"
@@ -227,13 +227,13 @@ directory = "/home/xero/Pictures/wallpapers"
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/xero/Pictures/wallpapers/wallhaven-g8erq7.jpg"
+    path = "/home/xero/Pictures/wallpapers/wallhaven-6o2zqx.jpg"
 
     [wallpaper.last]
-    path = "/home/xero/Pictures/wallpapers/wallhaven-g8erq7.jpg"
+    path = "/home/xero/Pictures/wallpapers/wallhaven-6o2zqx.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/xero/Pictures/wallpapers/wallhaven-g8erq7.jpg"
+    path = "/home/xero/Pictures/wallpapers/wallhaven-6o2zqx.jpg"
 
 [widget.active_window]
 max_length = 400
