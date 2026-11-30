@@ -15,7 +15,6 @@
     light = false      # set to true if you're in a terminal w/ a light background color (e.g. the default macOS terminal)
     side-by-side = false
 	line-numbers = true
-    syntax-theme = gruvbox-dark
 [merge]
     conflictstyle = diff3
 [diff]
