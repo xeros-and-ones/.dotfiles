@@ -9,3 +9,4 @@ zsh/.config/zsh/__pycache__/termcolor.cpython-311.pyc
 /zellij/.config/zellij/themes
 /hypr/.config/hypr/noctalia.lua
 /luciole/.config/luciole/colors.toml
+*.pyc

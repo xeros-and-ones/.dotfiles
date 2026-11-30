@@ -15,7 +15,7 @@ radius = 10
 radius_top_left = 0
 radius_top_right = 0
 scale = 1.1
-start = [ "group:g2", "clock", "group:g3", "active_window" ]
+start = [ "group:g2", "clock", "active_window" ]
 thickness = 25
 widget_spacing = 9
 
@@ -28,6 +28,7 @@ widget_spacing = 9
     id = "g1"
     members = [
         "tray",
+        "keyboard_layout",
         "notifications",
         "clipboard",
         "network",
@@ -49,18 +50,6 @@ widget_spacing = 9
     fill = "surface_container"
     id = "g2"
     members = [ "launcher", "wallpaper" ]
-    opacity = 0.0
-    padding = 6.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border = ""
-    border_width = 1.0
-    enabled = true
-    fill = "on_secondary"
-    id = "g3"
-    members = [ "temp", "sysmon_2", "sysmon_3" ]
     opacity = 0.0
     padding = 6.0
 
@@ -103,9 +92,15 @@ address = "cairo, egypt"
 transition = [ "disc" ]
 
 [lockscreen_widgets]
-enabled = false
+enabled = true
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@HDMI-A-1" ]
+widget_order = [
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002",
+    "lockscreen-widget-0000000000000003"
+]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -113,10 +108,10 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@HDMI-A-1" ]
     visible = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
-    box_height = 196.0
-    box_width = 810.0
+    box_height = 70.0
+    box_width = 272.0
     cx = 960.0
-    cy = 898.0
+    cy = 604.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -126,20 +121,20 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@HDMI-A-1" ]
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
         background_color = "surface_container"
         background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
+        background_radius = 25.0
+        center_password_text = true
         input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
+        input_radius = 32.0
+        layout = "compact"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
-        show_media_controls = true
-        show_password_reveal = true
+        show_media_controls = false
+        show_password_reveal = false
         show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
+        show_unlock_hint = false
+        show_weather = false
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
@@ -171,10 +166,10 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@HDMI-A-1" ]
         show_weather = true
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
-    box_height = 128.0
-    box_width = 400.0
+    box_height = 256.0
+    box_width = 528.0
     cx = 960.0
-    cy = 444.0
+    cy = 268.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -186,9 +181,49 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@HDMI-A-1" ]
         background_opacity = 0.0
         circle = true
         clock_style = "digital"
+        color = "primary"
         font_family = ""
-        format = "{:%-I:%M %p}"
+        format = "{:%I:%M %p}"
         shadow = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 128.0
+    box_width = 224.0
+    cx = 960.0
+    cy = 412.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "weather"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background = false
+        background_opacity = 0.5
+        background_padding = 2
+        background_radius = 32
+        color = "secondary"
+        show_forecast = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
+    box_height = 144.0
+    box_width = 304.0
+    cx = 960.0
+    cy = 764.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "media_player"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000003.settings]
+        album_art_background = true
+        audio_visualizer = true
+        background = true
+        background_opacity = 0.7000000000000001
+        background_radius = 32
+        hide_when_no_media = true
+        layout = "horizontal"
 
 [shell]
 clipboard_auto_paste = "off"
@@ -275,7 +310,7 @@ gpu_poll_seconds = 2
 
 [theme]
 builtin = "Gruvbox"
-community_palette = "Vesper"
+community_palette = "Tomorrow"
 mode = "dark"
 shell_mode = "dark"
 source = "community"
@@ -294,13 +329,13 @@ directory = "/home/xero/Pictures/Wallpapers"
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/xero/Pictures/Wallpapers/wallhaven-9mjoy1.png"
+    path = "/home/xero/Pictures/Wallpapers/wallhaven-1j6xyv.jpg"
 
     [wallpaper.last]
-    path = "/home/xero/Pictures/Wallpapers/wallhaven-9mjoy1.png"
+    path = "/home/xero/Pictures/Wallpapers/wallhaven-1j6xyv.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/xero/Pictures/Wallpapers/wallhaven-9mjoy1.png"
+    path = "/home/xero/Pictures/Wallpapers/wallhaven-1j6xyv.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/xero/Pictures/Wallpapers/1gmk63r4amg31.png"
@@ -313,8 +348,19 @@ title_scroll = "on_hover"
 format = "{:%-I:%M %p}"
 tooltip_format = "{:%-I:%M %p %A %m/%d/%y}"
 
+[widget.keyboard_layout]
+color = "primary"
+font_weight = 700
+hide_when_single_layout = true
+show_glyph = false
+
 [widget.launcher]
 color = "secondary"
+
+[widget.lock_keys]
+display = "full"
+hide_when_off = true
+show_glyph = false
 
 [widget.media]
 art_size = 33

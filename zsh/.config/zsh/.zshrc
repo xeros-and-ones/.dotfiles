@@ -168,7 +168,7 @@ function acs() {
 		echo "[error] No python executable detected"
 		return
 	}
-	alias | python3 "'"${0:h}"'/cheatsheet.py" "$@"
+	alias | python3 "$ZDOTDIR/cheatsheet.py" "$@"
 }
 
 function mkcd() {
