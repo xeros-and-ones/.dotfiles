@@ -43,8 +43,11 @@ HISTORY_IGNORE="(\&|[bf]g|c|clear|history|exit|q|pwd|* --help)"
 # needed for emacs-lsp-booster
 LSP_USE_PLISTS=true
 
-LESS_TERMCAP_md="$(tput bold 2> /dev/null; tput setaf 2 2> /dev/null)"
-LESS_TERMCAP_me="$(tput sgr0 2> /dev/null)"
+LESS_TERMCAP_md="$(
+	tput bold 2>/dev/null
+	tput setaf 2 2>/dev/null
+)"
+LESS_TERMCAP_me="$(tput sgr0 2>/dev/null)"
 
 # Safely apply -march=native only if supported
 # export CFLAGS="-O2 -flto=auto -pipe"
@@ -70,12 +73,18 @@ fpath=(
 )
 export FPATH
 #
+# colorscript random
 ######## PLUGINS & THEMES #############--------------------------------------------------
 export ZPLUGINS="/usr/share/zsh/plugins"
 
 source $ZPLUGINS/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh
 source $ZPLUGINS/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 source $ZPLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
+typeset -A ZSH_HIGHLIGHT_PATTERNS
+
+# To have commands starting with `rm -rf` in red:
+ZSH_HIGHLIGHT_PATTERNS+=('rm -rf *' 'fg=white,bold,bg=red')
+
 source $ZPLUGINS/zsh-history-substring-search/zsh-history-substring-search.zsh
 # pkgfile "command not found" handler
 source /usr/share/doc/pkgfile/command-not-found.zsh
@@ -132,7 +141,7 @@ alias 7='cd -7'
 alias 8='cd -8'
 alias 9='cd -9'
 
-########## folders aliases ###########---------------
+# folders aliases
 alias l="eza --long --grid --group-directories-first --git --header --icons --all"
 alias lf="eza --grid --group-directories-first --git --header --icons --all"
 alias docs="cd ~/Documents/"
@@ -140,7 +149,7 @@ alias data="cd /mnt/Data/"
 alias apps="cd /mnt/Data/Apps/"
 alias dotfiles="cd ~/.dotfiles/"
 
-########## yt-dlp aliases ###########---------------
+# yt-dlp aliases
 alias ytv-720='noglob yt-dlp -f "bv*[height<=720]+ba/b[height<=720]"'
 alias ytv-1080='noglob yt-dlp -f "bv*[height<=1080]+ba/b[height<=1080]"'
 alias ytv-720-sub='noglob yt-dlp -f "bv*[height<=720]+ba/b[height<=720]" --sub-langs=eng --embed-subs'
@@ -152,4 +161,31 @@ alias ytp-720-sub="noglob yt-dlp -f 'bv*[height=720]+ba/b[height<=720]' -o '//mn
 alias ytp-1080-sub="noglob yt-dlp -f 'bv*[height=1080]+ba/b[height<=1080]' -o '//mnt//Data//Downloads//Youtube//%(playlist)s/%(playlist_index)s - %(title)s.%(ext)s' --sub-langs=eng --embed-subs"
 alias yta-1080="noglob yt-dlp -f 'ba/b[height<=1080]' -x --audio-format mp3 --embed-thumbnail -o '//mnt//Data//Downloads//Music - %(title)s.%(ext)s'"
 
-eval "$(oh-my-posh init zsh)"
+################# FUNCTIONS ###################################
+
+function acs() {
+	(($+commands[python3])) || {
+		echo "[error] No python executable detected"
+		return
+	}
+	alias | python3 "'"${0:h}"'/cheatsheet.py" "$@"
+}
+
+function mkcd() {
+	mkdir --parents "$1" && cd "$1"
+}
+
+function gi() {
+	curl -sLw \"\\\n\" https://www.toptal.com/developers/gitignore/api/"$@"
+}
+
+function d() {
+	if [[ -n $1 ]]; then
+		dirs "$@"
+	else
+		dirs -v | head -n 15
+	fi
+}
+compdef _dirs d
+###############################################################
+eval "$(oh-my-posh init zsh --config $ZDOTDIR/xero.omp.json)"
