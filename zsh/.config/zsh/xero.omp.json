@@ -1,0 +1,198 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "console_title_template": "{{.UserName}}{{if .Root}} :: root{{end}} @ {{if eq .Folder \"xero\"}}Home{{else}}{{.Folder}}{{end}} :: {{.Shell}}",
+  "version": 4,
+  "async": true,
+  "final_space": true,
+
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "session",
+          "style": "plain",
+          "foreground": "yellow",
+          "template": "{{ if .SSHSession }} {{ end }}{{ .UserName }} "
+        },
+        {
+          "type": "root",
+          "style": "plain",
+          "foreground": "#ef5350",
+          "template": "{{ if .SSHSession }} {{ end }} \uf292 "
+        },
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "cyan",
+          "template": "<#ffffff>in</> {{if .Writable }}\uf07b {{ else }}<#ef5350>󰌾</> {{end}}{{ .Path }} ",
+          "options": {
+            "style": "powerlevel",
+            "max_width": 40
+          }
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#e0f8ff",
+          "options": {
+            "fetch_status": true,
+            "native_status": true,
+            "mapped_branches": {
+              "feat/*": "🚀 ",
+              "bug/*": "🐛 "
+            }
+          },
+          "template": "<#ffffff>on</> <13>{{ .UpstreamIcon }}{{ .HEAD }}{{if gt .WorktreeCount 0 }}<WorkTrees: {{ .WorktreeCount }}>{{ end }}</>{{if .BranchStatus }} <9>{{ .BranchStatus }}</>{{ end }}{{ if .Working.Changed }} <11> {{ .Working.String }}</>{{ end }}{{ if .Staging.Changed }} <14> {{ .Staging.String }}</>{{ end }}{{ if gt .StashCount 0 }} <9>\ueb4b {{ .StashCount }}</>{{ end }} "
+        },
+        {
+          "type": "node",
+          "style": "plain",
+          "foreground": "#3C873A",
+          "template": "<#ffffff>via</> \ued0d {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} ",
+          "options": {
+            "fetch_package_manager": true,
+            "npm_icon": " <#cc3a3a>\ue5fa</> ",
+            "yarn_icon": " <#348cba>\ue6a7</>"
+          }
+        },
+        {
+          "type": "python",
+          "style": "plain",
+          "foreground": "#FFE873",
+          "template": "<#ffffff>via</> \ue235 {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }}"
+        },
+        {
+          "type": "zig",
+          "style": "plain",
+          "foreground": "#ffad55",
+          "template": "<#ffffff>via</>  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "java",
+          "style": "plain",
+          "foreground": "#ffffff",
+          "template": "<#ffffff>via</> \uedaf {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+        },
+        {
+          "type": "dotnet",
+          "style": "plain",
+          "foreground": "#0d6da8",
+          "template": "<#ffffff>via</> \ue77f {{ if .Unsupported }}\uf071{{ else }}{{ .Full }}{{ end }}"
+        },
+        {
+          "type": "go",
+          "style": "plain",
+          "foreground": "#06aad5",
+          "template": "<#ffffff>via</> \ue627 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "rust",
+          "style": "plain",
+          "foreground": "#925837",
+          "template": "<#ffffff>via</> \ue7a8 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+        },
+        {
+          "type": "dart",
+          "style": "plain",
+          "foreground": "#055b9c",
+          "template": "<#ffffff>via</> \ue798 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+        },
+        {
+          "type": "angular",
+          "style": "plain",
+          "foreground": "#ce092f",
+          "template": "<#ffffff>via</> \ue753 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+        },
+        {
+          "type": "nx",
+          "style": "plain",
+          "foreground": "#ffffff",
+          "template": "<#ffffff>via</> {{ if .Error }}{{ .Error }}{{ else }}Nx {{ .Full }}{{ end }}"
+        },
+        {
+          "type": "julia",
+          "style": "plain",
+          "foreground": "#359a25",
+          "template": "<#ffffff>via</><#ca3c34>\ue624</> {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+        },
+        {
+          "type": "ruby",
+          "style": "plain",
+          "foreground": "#ce092f",
+          "template": "<#ffffff>via</> \ue791 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "aws",
+          "style": "plain",
+          "foreground": "#faa029",
+          "template": "<#ffffff>via</> \uf0ef {{.Profile}}{{if .Region}}@{{.Region}}{{end}}"
+        },
+        {
+          "type": "kubectl",
+          "style": "plain",
+          "foreground": "#ffffff",
+          "template": "<#ffffff>via</> \uf308 {{.Context}}{{if .Namespace}} :: {{.Namespace}}{{end}}"
+        }
+      ]
+    },
+    {
+      "type": "rprompt",
+      "segments": [
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "#e0f8ff",
+          "template": "took {{ .FormattedMs }} ",
+          "options": {
+            "style": "round",
+            "threshold": 500
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "os",
+          "style": "plain",
+          "foreground": "blue",
+          "template": "{{ if .WSL }}WSL at {{ end }}{{.Icon}} ",
+          "options": {
+            "linux": "\ue712",
+            "macos": "\ue711",
+            "windows": "\ue70f"
+          }
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "#e0f8ff",
+          "foreground_templates": [
+            "{{ if eq .Code 0 }}#8ec07c{{end}}{{ if gt .Code 0 }}#cc241d{{ end }}"
+          ],
+          "template": "\ue285 ",
+          "options": {
+            "always_enabled": true
+          }
+        }
+      ]
+    }
+  ],
+  "transient_prompt": {
+    "foreground": "#e0f8ff",
+    "foreground_templates": [
+      "{{ if eq .Code 0 }}#8ec07c{{end}}{{ if gt .Code 0 }}#cc241d{{ end }}"
+    ],
+    "template": "{{ if .Interrupted }}<red>^C </>{{ end }}\ue285 "
+  },
+  "secondary_prompt": {
+    "foreground": "#e0f8ff",
+    "template": "\ue285 "
+  }
+}

@@ -1,4 +1,4 @@
-export ZELLIJ_AUTO_ATTACH=true
+export ZELLIJ_AUTO_ATTACH=false
 export ZELLIJ_AUTO_EXIT=false
 # Auto Start zellij
 if [[ -z "$ZELLIJ" ]]; then
@@ -12,7 +12,7 @@ if [[ -z "$ZELLIJ" ]]; then
 fi
 ####### Options ###########-------------------------------------------------------------
 # Changing/making/removing directory
-setopt AUTO_CD
+# setopt AUTO_CD
 setopt auto_pushd
 setopt pushd_ignore_dups
 setopt pushdminus
@@ -39,8 +39,12 @@ GIT_EDITOR='emacsclient -t -a '''
 HISTFILE="$HOME/.zsh_history" # History filepath
 SAVEHIST=$((100 * 1000))      # Use multiplication for readability.
 HISTSIZE=$((1.2 * SAVEHIST))  # Zsh recommended value
+HISTORY_IGNORE="(\&|[bf]g|c|clear|history|exit|q|pwd|* --help)"
 # needed for emacs-lsp-booster
 LSP_USE_PLISTS=true
+
+LESS_TERMCAP_md="$(tput bold 2> /dev/null; tput setaf 2 2> /dev/null)"
+LESS_TERMCAP_me="$(tput sgr0 2> /dev/null)"
 
 # Safely apply -march=native only if supported
 # export CFLAGS="-O2 -flto=auto -pipe"
@@ -67,16 +71,27 @@ fpath=(
 export FPATH
 #
 ######## PLUGINS & THEMES #############--------------------------------------------------
-source $ZDOTDIR/plugins/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh
-source $ZDOTDIR/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh
-source $ZDOTDIR/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
-source $ZDOTDIR/plugins/git/git.plugin.zsh
-# source $ZDOTDIR/plugins/dotnet/dotnet.plugin.zsh
+export ZPLUGINS="/usr/share/zsh/plugins"
+
+source $ZPLUGINS/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh
+source $ZPLUGINS/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+source $ZPLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
+source $ZPLUGINS/zsh-history-substring-search/zsh-history-substring-search.zsh
+# pkgfile "command not found" handler
+source /usr/share/doc/pkgfile/command-not-found.zsh
 #
 #
 #
 ###### Aliases #####------------------
 
+# Cleanup orphaned packages
+alias cleanup="sudo pacman -Rsn $(pacman -Qtdq)"
+
+# Get the error messages from journalctl
+alias jctl="journalctl -p 3 -xb"
+
+# Recent installed packages
+alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"
 alias zshconf="$EDITOR $ZDOTDIR/.zshrc"
 alias matrix='neo-matrix -D -s -m" WE RULE THE WORLD! FROM THE SHADOWS "'
 alias printcolors='for i in {0..255}; do print -Pn "%K{$i}  %k%F{$i}${(l:3::0:)i}%f " ${${(M)$((i%6)):#3}:+$"\n"};done'
