@@ -2,7 +2,7 @@
 
 TERMINAL = "kitty"
 FILE_MANAGER = "luciole"
-BROWSER = "thorium-browser"
+BROWSER = "helium-browser"
 EDITOR = "emacsclient -c -a ''"
 CALCULATOR = "gnome-calculator"
 SYS_MONITOR = "missioncenter"

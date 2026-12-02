@@ -5,6 +5,8 @@
 (setq browse-url-browser-function 'browse-url-generic
       browse-url-generic-program
       (cond
+       ((executable-find "helium-browser") "helium")
+       ((executable-find "thorium-browser") "thorium")
        ((executable-find "thorium") "thorium")
        ((executable-find "fireox") "firefox")
        ((executable-find "floorp") "floorp")))

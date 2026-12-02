@@ -8,7 +8,5 @@ hl.on("hyprland.start", function()
 end)
 
 hl.on("hyprland.start", function()
-	if #hl.get_monitors() > 1 then
-		hl.monitor({ output = "desc:AU Optronics 0x48EC", disabled = true })
-	end
+	hl.monitor({ output = "desc:AU Optronics 0x48EC", disabled = true })
 end)
