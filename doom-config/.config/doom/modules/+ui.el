@@ -135,17 +135,25 @@
 
 
 ;; Render \uXXXX and \UXXXXXXXX escape sequences as their actual glyphs
-(defun +unicode-preview-escapes ()
-  (font-lock-add-keywords
-   nil
-   '(("\\\\u\\([0-9a-fA-F]\\{4\\}\\)"
-      (0 (prog1 nil
-           (compose-region (match-beginning 0) (match-end 0)
-                           (string-to-number (match-string 1) 16)))))
-     ("\\\\U00\\([0-9a-fA-F]\\{6\\}\\)"
-      (0 (prog1 nil
-           (compose-region (match-beginning 0) (match-end 0)
-                           (string-to-number (match-string 1) 16))))))))
+(defvar +unicode-preview-escapes-keywords
+  '(("\\\\u\\([0-9a-fA-F]\\{4\\}\\)"
+     (0 (prog1 nil
+          (compose-region (match-beginning 0) (match-end 0)
+                          (string-to-number (match-string 1) 16)))))
+    ("\\\\U00\\([0-9a-fA-F]\\{6\\}\\)"
+     (0 (prog1 nil
+          (compose-region (match-beginning 0) (match-end 0)
+                          (string-to-number (match-string 1) 16))))))
+  "Font-lock keywords that display \\uXXXX and \\U00XXXXXX as real characters.")
 
-;; Enable automatically in programming modes (or toggle manually with M-x +unicode-preview-escapes)
-(add-hook 'prog-mode-hook #'+unicode-preview-escapes)
+(define-minor-mode +unicode-preview-mode
+  "Preview Unicode escape sequences as the characters they represent."
+  :lighter " \\u"
+  (if +unicode-preview-escapes-mode
+      (font-lock-add-keywords nil +unicode-preview-escapes-keywords 'append)
+    (font-lock-remove-keywords nil +unicode-preview-escapes-keywords)
+    (with-silent-modifications
+      (decompose-region (point-min) (point-max))))
+  (when font-lock-mode
+    (font-lock-flush)
+    (font-lock-ensure)))

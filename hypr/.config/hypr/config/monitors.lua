@@ -11,5 +11,5 @@ hl.monitor({
 
 hl.monitor({
 	output = "desc:AU Optronics 0x48EC",
-	-- disabled = true,
+	disabled = true,
 })

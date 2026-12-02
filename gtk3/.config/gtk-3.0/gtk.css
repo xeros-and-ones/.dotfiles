@@ -1,0 +1,6 @@
+@import url("noctalia.css");
+
+window {
+    /* background-color: rgba(40, 40, 40, 0.8); */
+    backdrop-filter: blur(20px);
+}

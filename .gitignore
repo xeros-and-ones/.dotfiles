@@ -10,3 +10,10 @@ zsh/.config/zsh/__pycache__/termcolor.cpython-311.pyc
 /hypr/.config/hypr/noctalia.lua
 /luciole/.config/luciole/colors.toml
 *.pyc
+/btop/.config/btop/themes
+/gtk3/.config/gtk-3.0/noctalia-extensions.css
+/gtk3/.config/gtk-3.0/noctalia.css
+/gtk4/.config/gtk-4.0/noctalia-extensions.css
+/gtk4/.config/gtk-4.0/noctalia.css
+/kitty/.config/kitty/themes/noctalia.conf
+/zsh/.config/zsh/__pycache__

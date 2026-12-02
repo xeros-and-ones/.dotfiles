@@ -30,7 +30,7 @@ local options = {
     tone_mapping = "auto",
 
     -- Overlay id
-    overlay_id = 46,
+    overlay_id = 42,
 
     -- Spawn thumbnailer on file load for faster initial thumbnails
     spawn_first = false,
@@ -39,7 +39,7 @@ local options = {
     quit_after_inactivity = 0,
 
     -- Enable on network playback
-    network = true,
+    network = false,
 
     -- Enable on audio playback
     audio = false,
@@ -61,15 +61,18 @@ mp.options.read_options(options, "thumbfast")
 local properties = {}
 local pre_0_30_0 = mp.command_native_async == nil
 local pre_0_33_0 = true
+local support_media_control = mp.get_property_native("media-controls") ~= nil
 
 function subprocess(args, async, callback)
     callback = callback or function() end
 
     if not pre_0_30_0 then
+        -- FIXME: figure out which exact env var needs to be stripped. (PR: #144, Issue: #106 and #139)
+        local env = os_name == "darwin" and "PATH="..os.getenv("PATH") or nil
         if async then
-            return mp.command_native_async({name = "subprocess", playback_only = true, args = args}, callback)
+            return mp.command_native_async({name = "subprocess", playback_only = true, args = args, env = env}, callback)
         else
-            return mp.command_native({name = "subprocess", playback_only = false, capture_stdout = true, args = args})
+            return mp.command_native({name = "subprocess", playback_only = false, capture_stdout = true, args = args, env = env})
         end
     else
         if async then
@@ -274,6 +277,12 @@ end
 options.scale_factor = math.floor(options.scale_factor)
 
 local mpv_path = options.mpv_path
+local frontend_path
+
+if mpv_path == "mpv" and os_name == "windows" then
+    frontend_path = mp.get_property_native("user-data/frontend/process-path")
+    mpv_path = frontend_path or mpv_path
+end
 
 if mpv_path == "mpv" and os_name == "darwin" and unique then
     -- TODO: look into ~~osxbundle/
@@ -392,8 +401,13 @@ local function info(w, h)
     local image = properties["current-tracks/video"] and properties["current-tracks/video"]["image"]
     local albumart = image and properties["current-tracks/video"]["albumart"]
 
+    local path = properties["path"]
+    local is_pipe = path == "-" or path == "/dev/stdin" or
+        (path ~= nil and (path:find("^fd://") or path:find("^fdclose://")) ~= nil)
+
     disabled = (w or 0) == 0 or (h or 0) == 0 or
         has_vid == 0 or
+        is_pipe or
         (properties["demuxer-via-network"] and not options.network) or
         (albumart and not options.audio) or
         (image and not albumart) or
@@ -467,6 +481,10 @@ local function spawn(time)
         table.insert(args, "--sws-allow-zimg=no")
     end
 
+    if support_media_control then
+        table.insert(args, "--media-controls=no")
+    end
+
     if os_name == "darwin" and properties["macos-app-activation-policy"] then
         table.insert(args, "--macos-app-activation-policy=accessory")
     end
@@ -520,7 +538,7 @@ local function spawn(time)
                             end
                         else
                             mp.commandv("show-text", "thumbfast: ERROR! cannot create mpv subprocess", 5000)
-                            if os_name == "windows" then
+                            if os_name == "windows" and frontend_path == nil then
                                 mp.commandv("script-message-to", "mpvnet", "show-text", "thumbfast: ERROR! install standalone mpv, see README", 5000, 20)
                                 mp.commandv("script-message", "mpv.net", "show-text", "thumbfast: ERROR! install standalone mpv, see README", 5000, 20)
                             end

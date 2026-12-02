@@ -144,6 +144,7 @@
                "T" #'toggle-transparency
                "S" #'size-indication-mode
                "i" #'lsp-inlay-hints-mode
+               "u" #'+unicode-preview-mode
                "v" #'visual-line-mode)
 
       (:prefix "i"                      ; insert

@@ -110,12 +110,12 @@ hl.window_rule({
 
 -- Float Utility Windows
 local floatApps = {
-	{ class = "^(kvantummanager|qt[56]ct|nwg-look)$" },
+	{ class = "^(kvantummanager|qt[56]ct|nwg-look|org.keepassxc.KeePassXC)$" },
 	{ class = "^(org.pulseaudio.pavucontrol|blueman-manager|nm-applet|nm-connection-editor)$" },
 	{ title = "^(Winetricks.*|Protontricks.*)$" },
 }
 for _, m in ipairs(floatApps) do
-	hl.window_rule({ match = m, float = true })
+	hl.window_rule({ match = m, float = true, persistent_size = true })
 end
 
 -- Float Common Modals
