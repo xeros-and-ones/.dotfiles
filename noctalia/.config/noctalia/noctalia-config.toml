@@ -375,8 +375,8 @@ time_format = "{:%-I:%M %p}"
 gpu_poll_seconds = 2
 
 [theme]
-builtin = "Tokyo-Night"
-community_palette = "Gruber Darker"
+builtin = "Kanagawa"
+community_palette = "Vesper"
 mode = "dark"
 shell_mode = "dark"
 source = "community"
@@ -395,13 +395,13 @@ directory = "/home/xero/Pictures/Wallpapers"
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/xero/Pictures/Wallpapers/wallhaven-1j6xyv.jpg"
+    path = "/home/xero/Pictures/Wallpapers/fwd92ff70kk21.png"
 
     [wallpaper.last]
-    path = "/home/xero/Pictures/Wallpapers/wallhaven-1j6xyv.jpg"
+    path = "/home/xero/Pictures/Wallpapers/fwd92ff70kk21.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/xero/Pictures/Wallpapers/wallhaven-1j6xyv.jpg"
+    path = "/home/xero/Pictures/Wallpapers/fwd92ff70kk21.png"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/xero/Pictures/Wallpapers/1gmk63r4amg31.png"
