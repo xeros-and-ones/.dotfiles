@@ -5,7 +5,7 @@ FILE_MANAGER = "luciole"
 BROWSER = "helium-browser"
 EDITOR = "emacsclient -c -a ''"
 CALCULATOR = "gnome-calculator"
-SYS_MONITOR = "missioncenter"
+SYS_MONITOR = "resources"
 TORRENT = "qbittorrent"
 
 -- Monitors

@@ -6,7 +6,3 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("noctalia")
 	hl.exec_cmd("xhost +SI:localuser:root")
 end)
-
-hl.on("hyprland.start", function()
-	hl.monitor({ output = "desc:AU Optronics 0x48EC", disabled = true })
-end)

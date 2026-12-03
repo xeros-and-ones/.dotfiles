@@ -1,4 +1,9 @@
-@import url('libadwaita.css');
-@import url('libadwaita-tweaks.css');
+@import url("libadwaita.css");
+@import url("libadwaita-tweaks.css");
 
 @import url("noctalia.css");
+
+window {
+    background-color: rgba(40, 40, 40, 0.8);
+    backdrop-filter: blur(20px);
+}

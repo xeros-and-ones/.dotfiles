@@ -293,6 +293,7 @@ widget_order = [
 
 [shell]
 clipboard_auto_paste = "off"
+clipboard_confirm_clear_history = false
 clipboard_history_max_entries = 200
 clipboard_image_action_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
 font_family = "Rubik"
