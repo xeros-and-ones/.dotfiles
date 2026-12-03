@@ -56,7 +56,7 @@ LESS_TERMCAP_me="$(tput sgr0 2>/dev/null)"
 # esac
 
 path=(
-	$GOPATH/bin(N-/)
+	$HOME/go/bin(N-/)
 	$HOME/.rustup/toolchains/*/bin(N-/)
 	$HOME/.config/emacs/bin(N-/)
 	$HOME/.cargo/bin/(N-/)

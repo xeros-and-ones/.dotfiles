@@ -1,7 +1,7 @@
 -- Hyprland default apps
 
 TERMINAL = "kitty"
-FILE_MANAGER = "luciole"
+FILE_MANAGER = "dolphin"
 BROWSER = "helium-browser"
 EDITOR = "emacsclient -c -a ''"
 CALCULATOR = "gnome-calculator"

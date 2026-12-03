@@ -8,7 +8,6 @@ export HYPRCURSOR_THEME="Bibata-Modern-Classic"
 export HYPRCURSOR_SIZE=24
 export XCURSOR_THEME="Bibata-Modern-Classic"
 export XCURSOR_SIZE=24
-export GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1
 
 # If you have an NVIDIA GPU uncommment the following lines
 # export GBM_BACKEND=nvidia-drm # force GBM as a backend

@@ -18,8 +18,8 @@
   "ThemeVariant": "follow_system",
   "UseSystemTitlebar": true,
   "RoundedWindowCorners": true,
-  "WindowLastWidth": 1920,
-  "WindowLastHeight": 1055,
+  "WindowLastWidth": 1196,
+  "WindowLastHeight": 1035,
   "PackageInstallView": "list",
   "PackageManagementCascadeDelete": true,
   "PackageManagementRemoveConfigs": false,
@@ -41,7 +41,25 @@
     {
       "Table": "packages",
       "Column": "name",
-      "Width": 295,
+      "Width": 412,
+      "Hidden": false
+    },
+    {
+      "Table": "packages",
+      "Column": "version",
+      "Width": 97,
+      "Hidden": false
+    },
+    {
+      "Table": "packages",
+      "Column": "size",
+      "Width": 72,
+      "Hidden": false
+    },
+    {
+      "Table": "packages",
+      "Column": "repository",
+      "Width": 131,
       "Hidden": false
     }
   ],

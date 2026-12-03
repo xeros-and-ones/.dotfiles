@@ -83,7 +83,7 @@ hl.window_rule({
 hl.window_rule({
 	match = { class = "^(dev\\.)?(noctalia\\.Noctalia(\\.Settings)?)$" },
 	float = true,
-	size = { "monitor_w*0.70", "monitor_h*0.70" },
+	size = { "monitor_w*0.75", "monitor_h*0.75" },
 })
 hl.window_rule({
 	match = {
