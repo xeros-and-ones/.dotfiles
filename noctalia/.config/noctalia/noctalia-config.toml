@@ -376,16 +376,17 @@ time_format = "{:%-I:%M %p}"
 gpu_poll_seconds = 2
 
 [theme]
-builtin = "Kanagawa"
+builtin = "Ayu"
 community_palette = "Vesper"
+custom_palette = "Vesper"
 mode = "dark"
-shell_mode = "dark"
-source = "community"
+shell_mode = "follow"
+source = "custom"
 wallpaper_scheme = "faithful"
 
     [theme.templates]
     builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "luciole", "qt" ]
-    community_ids = [ "hyprtoolkit" ]
+    community_ids = [ "gimp", "hyprtoolkit", "bat", "fzf" ]
 
 [wallpaper]
 directory = "/home/xero/Pictures/Wallpapers"
