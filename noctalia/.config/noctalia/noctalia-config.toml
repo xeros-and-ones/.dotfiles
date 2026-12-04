@@ -2,7 +2,7 @@
 font_scale = 0.9500000067055225
 
 [bar.default]
-background_opacity = 0.6999999843537807
+background_opacity = 0.4999999888241291
 capsule = false
 capsule_opacity = 0.7499999832361937
 capsule_thickness = 0.7999999858438969
@@ -10,13 +10,18 @@ center = [ "workspaces" ]
 compositor_blur = false
 concave_edge_corners = false
 end = [ "media", "group:g1" ]
-padding = 10
-radius = 10
+margin_ends = 0
+padding = 5
+position = "left"
+radius = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
 radius_top_left = 0
 radius_top_right = 0
-scale = 1.1
-start = [ "group:g2", "clock", "active_window" ]
-thickness = 25
+scale = 1.0500000081956387
+shadow = false
+start = [ "group:g2", "clock", "taskbar" ]
+thickness = 28
 widget_spacing = 9
 
     [[bar.default.capsule_group]]
@@ -41,6 +46,7 @@ widget_spacing = 9
     ]
     opacity = 0.0
     padding = 6.0
+    widget_spacing = 6
 
     [[bar.default.capsule_group]]
     accordion = false
@@ -291,6 +297,9 @@ widget_order = [
         hide_when_no_media = true
         layout = "horizontal"
 
+[plugins]
+enabled = []
+
 [shell]
 clipboard_auto_paste = "off"
 clipboard_confirm_clear_history = false
@@ -380,7 +389,7 @@ builtin = "Ayu"
 community_palette = "Vesper"
 custom_palette = "Vesper"
 mode = "dark"
-shell_mode = "follow"
+shell_mode = "dark"
 source = "custom"
 wallpaper_scheme = "faithful"
 
@@ -418,9 +427,14 @@ directory = "/home/xero/Pictures/Wallpapers"
 max_length = 400
 title_scroll = "on_hover"
 
+[widget.battery]
+show_label = false
+
 [widget.clock]
+color = "secondary"
 format = "{:%-I:%M %p}"
-tooltip_format = "{:%-I:%M %p %A %m/%d/%y}"
+tooltip_format = "{:%I:%M %p %A %m/%d/%y}"
+vertical_format = "{:%I %M %p}"
 
 [widget.keyboard_layout]
 color = "primary"
@@ -437,10 +451,15 @@ hide_when_off = true
 show_glyph = false
 
 [widget.media]
-art_size = 33
+art_size = 20
 hide_when_no_media = true
 max_length = 170
+rotate_album_art = true
 title_scroll = "on_hover"
+
+[widget.network]
+show_label = false
+vpn_status = "both"
 
 [widget.session]
 color = "error"
@@ -458,6 +477,11 @@ type = "sysmon"
 glyph = "cpu-2"
 stat = "ram_used"
 type = "sysmon"
+
+[widget.taskbar]
+active_indicator_color = "error"
+hide_empty_workspaces = true
+inactive_opacity = 0.7000000000000001
 
 [widget.temp]
 show_value = false
