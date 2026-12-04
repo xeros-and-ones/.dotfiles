@@ -189,3 +189,4 @@ function d() {
 compdef _dirs d
 ###############################################################
 eval "$(oh-my-posh init zsh --config $ZDOTDIR/xero.omp.json)"
+eval "$(direnv hook zsh)"
