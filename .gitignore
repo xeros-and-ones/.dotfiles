@@ -17,3 +17,4 @@ zsh/.config/zsh/__pycache__/termcolor.cpython-311.pyc
 /gtk4/.config/gtk-4.0/noctalia.css
 /kitty/.config/kitty/themes/noctalia.conf
 /zsh/.config/zsh/__pycache__
+/hypr/.config/hypr/hyprtoolkit.conf
