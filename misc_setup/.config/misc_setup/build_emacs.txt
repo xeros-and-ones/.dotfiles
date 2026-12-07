@@ -7,22 +7,36 @@ cd ~/emacs-src
 
 # Configure (optimized for modern x86_64)
 ./autogen.sh
+
 ./configure \
   --prefix=/usr/local \
-  --with-x-toolkit=gtk3 \
+  --sysconfdir=/etc \
+  --libexecdir=/usr/local/lib \
+  --localstatedir=/var \
+  --with-pgtk \
   --with-native-compilation=aot \
-  --with-json \
   --with-tree-sitter \
+  --with-json \
   --with-cairo \
   --with-harfbuzz \
-  --with-imagemagick \
-  --without-gsettings \
+  --with-modules \
   --with-gnutls \
+  --with-dbus \
+  --with-libsystemd \
+  --with-xwidgets \
+  --without-imagemagick \
   --without-gconf \
   --without-compress-install \
-  --with-modules \
-  CFLAGS="-O2 -march=native -flto=auto -pipe" \
-  LDFLAGS="-Wl,-O1,--sort-common,--as-needed,-z,relro,-z,now"
+  --disable-build-details \
+  CFLAGS="-O2 -march=native -mtune=native -pipe -flto=auto -fno-plt -fexceptions \
+          -D_FORTIFY_SOURCE=3 -fstack-clash-protection -fcf-protection \
+          -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer" \
+  CXXFLAGS="-O2 -march=native -mtune=native -pipe -flto=auto -fno-plt -fexceptions \
+            -D_FORTIFY_SOURCE=3 -fstack-clash-protection -fcf-protection \
+            -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer \
+            -D_GLIBCXX_ASSERTIONS" \
+  LDFLAGS="-Wl,-O1 -Wl,--sort-common -Wl,--as-needed -Wl,-z,relro -Wl,-z,now \
+           -Wl,-z,pack-relative-relocs -flto=auto"
 
 # Build (uses all CPU cores)
 make -j$(nproc)

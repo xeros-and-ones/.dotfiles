@@ -1,15 +1,5 @@
-export ZELLIJ_AUTO_ATTACH=false
-export ZELLIJ_AUTO_EXIT=false
-# Auto Start zellij
-if [[ -z "$ZELLIJ" ]]; then
-	if [[ "$ZELLIJ_AUTO_ATTACH" == "true" ]]; then
-		zellij attach default -c
-	fi
-
-	if [[ "$ZELLIJ_AUTO_EXIT" == "true" ]]; then
-		exit
-	fi
-fi
+export ZPLUGINS="/usr/share/zsh/plugins"
+source $ZPLUGINS/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 ####### Options ###########-------------------------------------------------------------
 # Changing/making/removing directory
 # setopt AUTO_CD
@@ -74,23 +64,6 @@ fpath=(
 export FPATH
 #
 # colorscript random
-######## PLUGINS & THEMES #############--------------------------------------------------
-export ZPLUGINS="/usr/share/zsh/plugins"
-
-source $ZPLUGINS/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh
-source $ZPLUGINS/zsh-autocomplete/zsh-autocomplete.plugin.zsh
-source $ZPLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
-typeset -A ZSH_HIGHLIGHT_PATTERNS
-
-# To have commands starting with `rm -rf` in red:
-ZSH_HIGHLIGHT_PATTERNS+=('rm -rf *' 'fg=white,bold,bg=red')
-
-source $ZPLUGINS/zsh-history-substring-search/zsh-history-substring-search.zsh
-# pkgfile "command not found" handler
-source /usr/share/doc/pkgfile/command-not-found.zsh
-#
-#
-#
 ###### Aliases #####------------------
 
 # Cleanup orphaned packages
@@ -187,6 +160,14 @@ function d() {
 	fi
 }
 compdef _dirs d
+######## PLUGINS & THEMES #############--------------------------------------------------
+
+source $ZPLUGINS/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh
+source $ZPLUGINS/zsh-history-substring-search/zsh-history-substring-search.zsh
+source $ZPLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
+#
+#
+#
 ###############################################################
 eval "$(oh-my-posh init zsh --config $ZDOTDIR/xero.omp.json)"
 eval "$(direnv hook zsh)"
