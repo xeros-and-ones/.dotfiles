@@ -41,5 +41,5 @@ toolbar_order = [
     "menu"
 ]
 type_column_width = 127
-typing_mode = "typeahead"
+typing_mode = "filter"
 view_mode = "list"

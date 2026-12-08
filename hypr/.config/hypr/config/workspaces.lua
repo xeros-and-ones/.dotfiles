@@ -18,5 +18,5 @@ hl.workspace_rule({ workspace = "5", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q
 hl.workspace_rule({ workspace = "6", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q" })
 hl.workspace_rule({ workspace = "7", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q" })
 hl.workspace_rule({ workspace = "8", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q" })
-hl.workspace_rule({ workspace = "9", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q" })
-hl.workspace_rule({ workspace = "10", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q" })
+hl.workspace_rule({ workspace = "9", monitor = "desc:AU Optronics 0x48EC" })
+hl.workspace_rule({ workspace = "10", monitor = "desc:AU Optronics 0x48EC" })

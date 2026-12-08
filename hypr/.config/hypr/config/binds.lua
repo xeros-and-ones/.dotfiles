@@ -2,6 +2,17 @@ local mainMod = "SUPER"
 local noctCall = "noctalia msg "
 local launchPrefix = "uwsm app -- " -- if you are not using UWSM, make this empty (e.g. "")
 
+-- Hyprland default apps
+
+TERMINAL = "kitty"
+FILE_MANAGER = "luciole"
+FILE_MANAGER_2 = "dolphin"
+BROWSER = "helium-browser"
+EDITOR = "emacsclient -c -a ''"
+CALCULATOR = "gnome-calculator"
+SYS_MONITOR = "resources"
+TORRENT = "qbittorrent"
+
 -- AZERTY fix: the number-row keys emit symbols (& é " ' ...) without Shift, so
 -- binding to the digit characters fails. Bind by physical keycode instead.
 -- Digit d -> evdev keycode: 1..9 => 10..18, 0 => 19
@@ -86,6 +97,7 @@ end, { repeating = true })
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(launchPrefix .. TERMINAL))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(launchPrefix .. TORRENT))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER_2))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(launchPrefix .. EDITOR))
 hl.bind(mainMod .. " + KP_ENTER", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind("XF86Calculator", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
@@ -144,7 +156,7 @@ hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-cen
 
 -- Focus on workspace number
 -- Absolute
-for i = 1, NUM_WPM do
+for i = 1, 10 do
 	local key = i % 10
 	hl.bind(mainMod .. "+" .. digitCode(key), hl.dsp.focus({ workspace = i }))
 	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))

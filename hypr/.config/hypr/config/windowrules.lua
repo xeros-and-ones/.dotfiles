@@ -1,8 +1,5 @@
 --  Window rules wiki https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 
--- Generic floating position
-hl.window_rule({ match = { float = true }, persistent_size = true })
-
 -- Picture-in-Picture
 hl.window_rule({
 	match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },
@@ -12,7 +9,7 @@ hl.window_rule({
 	pin = true,
 })
 
--- Gaming
+-- Gaming -----------------------------------------------------------------------------------
 local gamingApps = "^(steam_app.*|gamescope)$"
 local gamingWorkspace = "name:gaming"
 
@@ -56,35 +53,33 @@ hl.window_rule({
 	workspace = gamingWorkspace,
 })
 
--- Apps
-hl.window_rule({
-	match = { class = "^(.*\\.exe)$", float = true },
-	monitor = PRIMARY_MONITOR,
-	center = true,
-	fullscreen_state = 0,
-})
-hl.window_rule({ match = { class = "^(.*[Ll]auncher.*)$" }, float = true, monitor = PRIMARY_MONITOR })
-hl.window_rule({ match = { class = "^(vesktop|discord)$" }, monitor = PRIMARY_MONITOR })
+-- Apps ----------------------------------------------------------------------------------------
 hl.window_rule({
 	match = { class = "^(.*[Cc]alc.*)$" },
 	float = true,
 	size = { "max(monitor_w, monitor_h)*0.17", "min(monitor_w, monitor_h)*0.43" },
 })
+
 hl.window_rule({ match = { class = "^(org\\.kde\\.keditfiletype)$" }, float = true })
+
 hl.window_rule({
 	match = { class = "^(org\\.kde\\.ark)$" },
 	size = { "max(monitor_w, monitor_h)*0.40", "min(monitor_w, monitor_h)*0.40" },
+	float = true,
 })
+
 hl.window_rule({
 	match = { class = "^(.*swash)$", title = "^(Swash)$" },
 	min_size = { "max(monitor_w, monitor_h)*0.35", "min(monitor_w, monitor_h)*0.35" },
 	float = true,
 })
+
 hl.window_rule({
 	match = { class = "^(dev\\.)?(noctalia\\.Noctalia(\\.Settings)?)$" },
 	float = true,
 	size = { "monitor_w*0.75", "monitor_h*0.75" },
 })
+
 hl.window_rule({
 	match = {
 		class = "^(org\\.kde\\.dolphin|dev.noctalia.luciole)$",
@@ -92,53 +87,105 @@ hl.window_rule({
 	},
 	float = true,
 	size = { "max(monitor_w, monitor_h)*0.60", "min(monitor_w, monitor_h)*0.65" },
-	-- move = {
-	-- 	"max(20, min(cursor_x - (window_w*0.50), monitor_w - window_w + 20))", -- X axis clamping
-	-- 	"max(20, min(cursor_y - 50, monitor_h - window_h + 20))", -- Y axis clamping
-	-- },
 })
 
--- Opacity Overrides
-local terminals = "^(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)$"
+hl.window_rule({
+	name = "move-hyprland-run",
+	match = { class = "hyprland-run" },
 
+	move = "20 monitor_h-120",
+	float = true,
+})
+
+hl.window_rule({
+	name = "qbittorrent-popups",
+	match = {
+		initial_class = "^(org\\.qbittorrent\\.qBittorrent)$",
+	},
+	float = true,
+	center = true,
+	size = "1372 919",
+})
+
+hl.window_rule({
+	name = "Windscribe",
+	match = {
+		initial_class = "^(Windscribe)$",
+	},
+	float = true,
+	center = true,
+	persistent_size = true,
+})
+
+hl.window_rule({
+	name = "mpv",
+	match = {
+		initial_class = "^(mpv)$",
+	},
+	focus_on_activate = true,
+})
+
+-- Opacity Overrides ---------------------------------------------------------------------------
 hl.window_rule({ match = { class = "^(firefox|zen)$" }, opacity = "1.0 override" })
-hl.window_rule({ match = { class = terminals }, opacity = "1.0 override" }) -- Override opacity in favor of terminal settings for opacity. If your terminal doesn't support transparency, you can remove this rule.
+hl.window_rule({
+	match = { class = "^(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)$" },
+	opacity = "1.0 override",
+})
 hl.window_rule({
 	match = { class = "^(mpv|org.kde.haruna|.*plex.*|org\\.kde\\.gwenview|.*vlc.*)$" },
 	opacity = "1.0 override",
 })
 
--- Float Utility Windows
-local floatApps = {
-	{ class = "^(kvantummanager|qt[56]ct|nwg-look|org.keepassxc.KeePassXC)$" },
-	{ class = "^(org.pulseaudio.pavucontrol|blueman-manager|nm-applet|nm-connection-editor)$" },
-	{ title = "^(Winetricks.*|Protontricks.*)$" },
-}
-for _, m in ipairs(floatApps) do
-	hl.window_rule({ match = m, float = true, persistent_size = true })
-end
+-- Float Utility Windows ----------------------------------------------------------------------------
+hl.window_rule({
+	match = { class = "^(kvantummanager|qt[56]ct|nwg-look|org.keepassxc.KeePassXC)$" },
+	float = true,
+	persistent_size = true,
+})
+hl.window_rule({
+	match = { class = "^(org.pulseaudio.pavucontrol|blueman-manager|nm-applet|nm-connection-editor)$" },
+	float = true,
+	persistent_size = true,
+})
+hl.window_rule({ match = { title = "^(Winetricks.*|Protontricks.*)$" }, float = true, persistent_size = true })
 
--- Float Common Modals
-local modalMatches = {
-	{
+hl.window_rule({
+	match = {
 		title = "^(Open|Authentication Required|Add Folder to Workspace|Choose Files|Save As|Confirm to replace files|File Operation Progress)$",
 	},
-	{ initial_title = "^(Open File)$" },
-	{ class = "^([Xx]dg-desktop-portal-gtk)$" },
-	{ title = "^(File Upload|Choose wallpaper|Library)(.*)$" },
-	{ class = "^(.*dialog.*)$" },
-	{ title = "^(.*dialog.*)$" },
-	{ class = "^(hyprland-share-picker)$" },
-}
-for _, m in ipairs(modalMatches) do
-	hl.window_rule({
-		match = m,
-		float = true,
-		center = true,
-		dim_around = true,
-		focus_on_activate = true,
-	})
-end
+	float = true,
+	center = true,
+	dim_around = true,
+	focus_on_activate = true,
+})
+hl.window_rule({
+	match = { initial_title = "^(Open File)$" },
+	float = true,
+	center = true,
+	dim_around = true,
+	focus_on_activate = true,
+})
+hl.window_rule({
+	match = { class = "^([Xx]dg-desktop-portal-gtk|hyprland-share-picker|.*dialog.*)$" },
+	float = true,
+	center = true,
+	dim_around = true,
+	focus_on_activate = true,
+})
+hl.window_rule({
+	match = { title = "^(.*dialog.*)$" },
+	float = true,
+	center = true,
+	dim_around = true,
+	focus_on_activate = true,
+})
+hl.window_rule({
+	match = { title = "^(File Upload|Choose wallpaper|Library)(.*)$" },
+	float = true,
+	center = true,
+	dim_around = true,
+	focus_on_activate = true,
+})
 
 -- Ignore maximize requests from all apps. You'll probably like this.
 hl.window_rule({
@@ -173,14 +220,6 @@ hl.layer_rule({
 	blur_popups = true,
 })
 
-hl.window_rule({
-	name = "move-hyprland-run",
-	match = { class = "hyprland-run" },
-
-	move = "20 monitor_h-120",
-	float = true,
-})
-
 -- "Smart gaps" / "No gaps when only"
 hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
 hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
@@ -188,22 +227,3 @@ hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, border_size = 
 hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, rounding = 0 })
 hl.window_rule({ match = { float = false, workspace = "f[1]" }, border_size = 0 })
 hl.window_rule({ match = { float = false, workspace = "f[1]" }, rounding = 0 })
-
-hl.window_rule({
-	name = "qbittorrent-popups",
-	match = {
-		initial_class = "^(org\\.qbittorrent\\.qBittorrent)$",
-	},
-	float = true,
-	center = true,
-	size = "1372 919",
-})
-hl.window_rule({
-	name = "Windscribe",
-	match = {
-		initial_class = "^(Windscribe)$",
-	},
-	float = true,
-	center = true,
-  persistent_size = true
-})

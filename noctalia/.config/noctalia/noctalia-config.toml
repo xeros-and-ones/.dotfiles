@@ -329,13 +329,17 @@ time_format = "{:%-I:%M %p}"
     categories = false
     category_icons_only = true
     compact = true
-    layout = "simple"
+    layout = "full"
     search_position = "top"
     show_app_actions = true
     show_session_button = false
+    show_settings_button = false
 
     [shell.panel]
+    launcher_placement = "attached"
+    launcher_position = "auto"
     open_near_click_control_center = true
+    open_near_click_launcher = true
     session_placement = "floating"
     session_position = "center"
 
