@@ -6,7 +6,8 @@
 [credential]
 	helper = cache
 [core]
-    editor = emacsclient -t -a ''
+    # editor = emacsclient -t -a ''
+    editor = emacs -nw
     pager = delta
 [interactive]
     diffFilter = delta --color-only

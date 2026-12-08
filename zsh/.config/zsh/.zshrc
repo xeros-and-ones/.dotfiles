@@ -35,10 +35,7 @@ setopt INTERACTIVE_COMMENTS
 
 bindkey -e
 ####### exports ##########--------------------------------------------------------------
-VISUAL="emacsclient -c -a ''"
-EDITOR="emacsclient -t -a ''"
-SUDO_EDITOR="emacsclient -t -a ''"
-GIT_EDITOR='emacsclient -t -a '''
+SUDO_EDITOR="emacs -nw"
 HISTFILE="$HOME/.zsh_history" # History filepath
 SAVEHIST=$((100 * 1000))      # Use multiplication for readability.
 HISTSIZE=$((1.2 * SAVEHIST))  # Zsh recommended value
@@ -99,8 +96,8 @@ alias t="erd -flI.H -yinverted -Cauto --dir-order=first --sort=name --no-git"
 alias c="clear"
 alias q="exit"
 alias v="nvim"
-alias e="emacsclient -t -a ''"
-alias ev="emacsclient -c -a ''"
+alias e="emacs -nw"
+alias ev="emacs"
 alias sv="sudoedit"
 alias vconf="cd ~/.config/nvim/ && nvim"
 alias chadconf="cd ~/.dotfiles/XeroChad/ && nvim"
