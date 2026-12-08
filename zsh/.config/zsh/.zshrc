@@ -33,7 +33,6 @@ setopt NO_CLOBBER
 # Treat comments pasted into the command line as comments, not code.
 setopt INTERACTIVE_COMMENTS
 
-bindkey -e
 ####### exports ##########--------------------------------------------------------------
 SUDO_EDITOR="emacs -nw"
 HISTFILE="$HOME/.zsh_history" # History filepath
@@ -144,6 +143,72 @@ alias ytp-720-sub="noglob yt-dlp -f 'bv*[height=720]+ba/b[height<=720]' -o '//mn
 alias ytp-1080-sub="noglob yt-dlp -f 'bv*[height=1080]+ba/b[height<=1080]' -o '//mnt//Data//Downloads//Youtube//%(playlist)s/%(playlist_index)s - %(title)s.%(ext)s' --sub-langs=eng --embed-subs"
 alias yta-1080="noglob yt-dlp -f 'ba/b[height<=1080]' -x --audio-format mp3 --embed-thumbnail -o '//mnt//Data//Downloads//Music - %(title)s.%(ext)s'"
 
+################# KEYBINDINGS #################################
+bindkey -e
+
+# Make sure that the terminal is in application mode when zle is active, since
+# only then values from $terminfo are valid
+if ((${+terminfo[smkx]})) && ((${+terminfo[rmkx]})); then
+	function zle-line-init() {
+		echoti smkx
+	}
+	function zle-line-finish() {
+		echoti rmkx
+	}
+	zle -N zle-line-init
+	zle -N zle-line-finish
+fi
+
+# [PageUp] - Up a line of history
+if [[ -n "${terminfo[kpp]}" ]]; then
+	bindkey "${terminfo[kpp]}" up-line-or-history
+fi
+# [PageDown] - Down a line of history
+if [[ -n "${terminfo[knp]}" ]]; then
+	bindkey "${terminfo[knp]}" down-line-or-history
+fi
+
+# [Home] - Go to beginning of line
+if [[ -n "${terminfo[khome]}" ]]; then
+	bindkey "${terminfo[khome]}" beginning-of-line
+fi
+# [End] - Go to end of line
+if [[ -n "${terminfo[kend]}" ]]; then
+	bindkey "${terminfo[kend]}" end-of-line
+fi
+
+# [Backspace] - delete backward
+bindkey '^?' backward-delete-char
+# [Delete] - delete forward
+if [[ -n "${terminfo[kdch1]}" ]]; then
+	bindkey "${terminfo[kdch1]}" delete-char
+else
+	bindkey "^[[3~" delete-char
+	bindkey "^[3;5~" delete-char
+fi
+
+# [Ctrl-Delete] - delete whole forward-word
+bindkey '^[[3;5~' kill-word
+# [Ctrl-RightArrow] - move forward one word
+bindkey '^[[1;5C' forward-word
+# [Ctrl-LeftArrow] - move backward one word
+bindkey '^[[1;5D' backward-word
+# [Ctrl-RightArrow] - move forward one word
+bindkey '^L' forward-word
+# [Ctrl-LeftArrow] - move backward one word
+bindkey '^H' backward-word
+# [Ctrkl-Shift-k] - kill from cursor backwards
+bindkey '7;6u' backward-kill-line
+# [Space] - don't do history expansion
+bindkey ' ' magic-space
+# [Ctrl-Shift-l] clear screen
+bindkey '8;6u' clear-screen
+
+# Edit the current command line in $EDITOR
+autoload -U edit-command-line
+zle -N edit-command-line
+bindkey '^[e' edit-command-line
+
 ################# FUNCTIONS ###################################
 
 function acs() {
@@ -175,10 +240,6 @@ compdef _dirs d
 source $ZPLUGINS/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh
 source $ZPLUGINS/zsh-history-substring-search/zsh-history-substring-search.zsh
 source $ZPLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
-typeset -A ZSH_HIGHLIGHT_PATTERNS
-
-# To have commands starting with `rm -rf` in red:
-ZSH_HIGHLIGHT_PATTERNS+=('rm -rf' 'fg=white,bold,bg=red') #
 #
 #
 ###############################################################
