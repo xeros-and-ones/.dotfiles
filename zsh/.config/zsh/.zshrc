@@ -1,3 +1,16 @@
+export ZELLIJ_AUTO_ATTACH=false
+export ZELLIJ_AUTO_EXIT=false
+# Auto Start zellij
+if [[ -z "$ZELLIJ" ]]; then
+	if [[ "$ZELLIJ_AUTO_ATTACH" == "true" ]]; then
+		zellij attach default -c
+	fi
+
+	if [[ "$ZELLIJ_AUTO_EXIT" == "true" ]]; then
+		exit
+	fi
+fi
+
 export ZPLUGINS="/usr/share/zsh/plugins"
 source $ZPLUGINS/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 ####### Options ###########-------------------------------------------------------------
@@ -67,7 +80,7 @@ export FPATH
 ###### Aliases #####------------------
 
 # Cleanup orphaned packages
-alias cleanup="sudo pacman -Rsn $(pacman -Qtdq)"
+# alias cleanup="sudo pacman -Rsn $(pacman -Qtdq)"
 
 # Get the error messages from journalctl
 alias jctl="journalctl -p 3 -xb"
@@ -165,7 +178,10 @@ compdef _dirs d
 source $ZPLUGINS/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh
 source $ZPLUGINS/zsh-history-substring-search/zsh-history-substring-search.zsh
 source $ZPLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
-#
+typeset -A ZSH_HIGHLIGHT_PATTERNS
+
+# To have commands starting with `rm -rf` in red:
+ZSH_HIGHLIGHT_PATTERNS+=('rm -rf' 'fg=white,bold,bg=red') #
 #
 #
 ###############################################################
