@@ -7,6 +7,7 @@ hl.window_rule({
 	keep_aspect_ratio = true,
 	size = { "max(monitor_w, monitor_h)*0.25", "min(monitor_w, monitor_h)*0.25" },
 	pin = true,
+	opacity = "1.0 override",
 })
 
 -- Gaming -----------------------------------------------------------------------------------

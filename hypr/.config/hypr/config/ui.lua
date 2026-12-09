@@ -18,10 +18,12 @@ hl.config({
 	},
 
 	dwindle = {
+		force_split = 2,
 		preserve_split = true,
 	},
 	master = {
-		new_status = "master",
+		new_status = "slave",
+		allow_small_split = true,
 	},
 	scrolling = {
 		fullscreen_on_one_column = true,
@@ -46,7 +48,9 @@ hl.config({
 		},
 	},
 	decoration = {
-		dim_special = 0.3,
+		dim_inactive = true,
+		dim_strength = 0.1,
+		dim_special = 0.8,
 		rounding = 10,
 		rounding_power = 2,
 		active_opacity = 1,
@@ -54,22 +58,16 @@ hl.config({
 		fullscreen_opacity = 1,
 		shadow = {
 			enabled = true,
-			range = 4,
-			render_power = 3,
-			color = 0xee1a1a1a,
+			range = 3,
+			render_power = 1,
 		},
 		blur = {
 			enabled = true,
-			size = 8,
-			passes = 2,
+			size = 6,
+			passes = 3,
 			new_optimizations = true,
 			ignore_opacity = true,
 			xray = false,
-			noise = 0.0117,
-			contrast = 0.8916,
-			brightness = 0.8172,
-			vibrancy = 0.1696,
-			vibrancy_darkness = 0.0,
 			popups = true,
 			special = false,
 		},

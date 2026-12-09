@@ -5,8 +5,8 @@ local launchPrefix = "uwsm app -- " -- if you are not using UWSM, make this empt
 -- Hyprland default apps
 
 TERMINAL = "kitty"
-FILE_MANAGER = "luciole"
-FILE_MANAGER_2 = "dolphin"
+FILE_MANAGER_2 = "luciole"
+FILE_MANAGER = "dolphin"
 BROWSER = "helium-browser"
 EDITOR = "emacsclient -c -a ''"
 CALCULATOR = "gnome-calculator"
@@ -19,7 +19,22 @@ TORRENT = "qbittorrent"
 local function digitCode(d)
 	return "code:" .. (d == 0 and 19 or (9 + d))
 end
+---@param bind_table table<HL.LayoutNamespace, HL.Dispatcher>
+---@return fun()
+local function layout_bind(bind_table)
+	return function()
+		local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
+		if not workspace then
+			return
+		end
 
+		local layout = workspace.tiled_layout
+
+		if bind_table[layout] then
+			hl.dispatch(bind_table[layout])
+		end
+	end
+end
 ---------------------------
 ---- WINDOW MANAGEMENT ----
 ---------------------------
@@ -29,15 +44,33 @@ hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd("hyprctl kill"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + S", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + grave", hl.dsp.layout("togglesplit"))
+hl.bind(
+	mainMod .. " + grave",
+	layout_bind({
+		dwindle = hl.dsp.layout("togglesplit"),
+		scrolling = hl.dsp.layout("fit_into_view"),
+	})
+)
 
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo())
 -- Change focus
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
+hl.bind(
+	mainMod .. " + K",
+	layout_bind({
+		dwindle = hl.dsp.focus({ direction = "up" }),
+		scrolling = hl.dsp.layout("colresize +conf"),
+	})
+)
+hl.bind(
+	mainMod .. " + J",
+	layout_bind({
+		dwindle = hl.dsp.focus({ direction = "down" }),
+		scrolling = hl.dsp.layout("colresize -conf"),
+	})
+)
 hl.bind("ALT + Tab", hl.dsp.exec_cmd(noctCall .. "window-switcher hold"))
 hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd(noctCall .. "window-switcher hold reverse"))
 hl.bind(mainMod .. " + Tab", function()
@@ -53,10 +86,34 @@ hl.bind(mainMod .. " + Tab", function()
 end, { description = "Switch focus between tiled and floating windows" })
 
 -- Move active window around workspaces & monitors
-hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "u" }))
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ direction = "r" }))
-hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.move({ direction = "l" }))
-hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "d" }))
+hl.bind(
+	mainMod .. " + SHIFT + J",
+	layout_bind({
+		dwindle = hl.dsp.window.move({ direction = "d" }),
+		scrolling = hl.dsp.layout("consume"),
+	})
+)
+hl.bind(
+	mainMod .. " + SHIFT + K",
+	layout_bind({
+		dwindle = hl.dsp.window.move({ direction = "u" }),
+		scrolling = hl.dsp.layout("promote"),
+	})
+)
+hl.bind(
+	mainMod .. " + SHIFT + L",
+	layout_bind({
+		dwindle = hl.dsp.window.move({ direction = "r" }),
+		scrolling = hl.dsp.layout("swapcol r"),
+	})
+)
+hl.bind(
+	mainMod .. " + SHIFT + H",
+	layout_bind({
+		dwindle = hl.dsp.window.move({ direction = "l" }),
+		scrolling = hl.dsp.layout("swapcol l"),
+	})
+)
 hl.bind(mainMod .. " + SHIFT + mouse_up", hl.dsp.window.move({ monitor = "-1" }))
 hl.bind(mainMod .. " + SHIFT + mouse_down", hl.dsp.window.move({ monitor = "+1" }))
 
@@ -75,19 +132,13 @@ local function zoomfunction(value)
 		hl.config({ cursor = { zoom_factor = zoomvalue + value } })
 	end
 end
-hl.bind(mainMod .. " + Minus", function()
-	zoomfunction(-0.3)
-end, { repeating = true })
-hl.bind(mainMod .. " + Plus", function()
-	zoomfunction(0.3)
-end, { repeating = true })
 
 --# Zoom with keypad
 hl.bind(mainMod .. " + code:82", function()
-	zoomfunction(-0.3)
+	zoomfunction(-0.5)
 end, { repeating = true })
 hl.bind(mainMod .. " + code:86", function()
-	zoomfunction(0.3)
+	zoomfunction(0.5)
 end, { repeating = true })
 
 ------------------

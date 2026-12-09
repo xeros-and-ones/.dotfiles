@@ -4,6 +4,7 @@ hl.config({
 		no_donation_nag = true,
 	},
 	misc = {
+		disable_hyprland_logo = true,
 		col = {
 			splash = CACHYLGREEN,
 		},
