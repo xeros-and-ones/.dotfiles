@@ -391,16 +391,16 @@ time_format = "{:%-I:%M %p}"
 gpu_poll_seconds = 2
 
 [theme]
-builtin = "Ayu"
+builtin = "Kanagawa"
 community_palette = "Vesper"
 custom_palette = "Vesper"
 mode = "dark"
 shell_mode = "dark"
-source = "custom"
+source = "builtin"
 wallpaper_scheme = "faithful"
 
     [theme.templates]
-    builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "luciole", "qt" ]
+    builtin_ids = [ "alacritty", "btop", "emacs", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "luciole", "qt" ]
     community_ids = [ "gimp", "hyprtoolkit", "bat", "fzf" ]
 
         [theme.templates.user.kvantum_kvconfig]
@@ -413,21 +413,22 @@ wallpaper_scheme = "faithful"
         post_hook = "kvantummanager --set noctalia"
 
 [wallpaper]
-directory = "/home/xero/Pictures/Wallpapers"
+directory = "/home/xero/Pictures/Walls"
+transition = [ "disc", "fade", "pixel" ]
 
     [wallpaper.automation]
     enabled = false
-    interval_seconds = 180
+    interval_seconds = 300
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/xero/Pictures/Wallpapers/4nby3f6eimr01.png"
+    path = "/home/xero/Pictures/Walls/60692_photo_manipulation_polyscapes.jpg"
 
     [wallpaper.last]
-    path = "/home/xero/Pictures/Wallpapers/4nby3f6eimr01.png"
+    path = "/home/xero/Pictures/Walls/60692_photo_manipulation_polyscapes.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/xero/Pictures/Wallpapers/4nby3f6eimr01.png"
+    path = "/home/xero/Pictures/Walls/60692_photo_manipulation_polyscapes.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/xero/Pictures/Wallpapers/1gmk63r4amg31.png"
