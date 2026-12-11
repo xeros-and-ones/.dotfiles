@@ -34,14 +34,6 @@
   (dolist (func '(+default/search-project))
     (advice-add func :around #'doom-set-jump-a)))
 
-;;; Project Management
-(after! projectile
-  (setq compilation-read-command nil)
-  (projectile-register-project-type 'cmake '("CMakeLists.txt")
-                                    :configure "cmake %s"
-                                    :compile "cmake --build build --config Debug --target all -j 14 --"
-                                    :test "ctest -j14 -C Debug -T test --output-on-failure"))
-
 ;;; Terminal & Shell
 (after! eshell
   ;; eshell-mode imenu index

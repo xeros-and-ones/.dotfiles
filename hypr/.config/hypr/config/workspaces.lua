@@ -5,7 +5,6 @@ hl.workspace_rule({
 	default_name = "web",
 	default = true,
 	persistent = true,
-	layout = "scrolling",
 })
 hl.workspace_rule({
 	workspace = "2",

@@ -35,6 +35,8 @@
       orig-result)))
 (advice-add 'lsp-resolve-final-command :around #'lsp-booster--advice-final-command)
 
+(setq compilation-read-command t)
+
 (after! lsp-mode
   ;; General Settings
   (setq lsp-log-io nil

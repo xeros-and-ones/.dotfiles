@@ -78,7 +78,7 @@
     (set-frame-parameter
      nil 'alpha-background
      (if (eql active 100)
-         85 100))))
+         95 100))))
 
 
 (setq! compilation-read-command t)

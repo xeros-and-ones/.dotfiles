@@ -86,7 +86,7 @@ hl.window_rule({
 		class = "^(org\\.kde\\.dolphin|dev.noctalia.luciole)$",
 		title = "negative:^(Moving.*|Create New.*|Extract.*|Compress.*|Copying.*|Progress.*|Configure.*|Properties.*|Choose\\sApplication.*)$",
 	},
-	float = true,
+	-- float = true,
 	size = { "max(monitor_w, monitor_h)*0.60", "min(monitor_w, monitor_h)*0.65" },
 })
 
@@ -119,10 +119,12 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "mpv",
+	name = "Music player",
 	match = {
-		initial_class = "^(mpv)$",
+		initial_class = "^(tauonmb)$",
 	},
+	float = true,
+	persistent_size = true,
 	focus_on_activate = true,
 })
 
