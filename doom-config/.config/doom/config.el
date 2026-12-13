@@ -14,8 +14,7 @@
 (setq user-full-name "Mohamed Tarek"
       user-mail-address "m96tarek@gmail.com"
       doom-scratch-buffer-major-mode 'emacs-lisp-mode
-      confirm-kill-emacs nil
-      delete-trailing-lines t)
+      confirm-kill-emacs nil)
 
 ;; Editing behavior
 (delete-selection-mode 1)  ;; Delete selection when pasting
@@ -79,6 +78,3 @@
      nil 'alpha-background
      (if (eql active 100)
          95 100))))
-
-
-(setq! compilation-read-command t)

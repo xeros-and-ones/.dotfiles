@@ -65,8 +65,8 @@ hl.window_rule({ match = { class = "^(org\\.kde\\.keditfiletype)$" }, float = tr
 
 hl.window_rule({
 	match = { class = "^(org\\.kde\\.ark)$" },
-	size = { "max(monitor_w, monitor_h)*0.40", "min(monitor_w, monitor_h)*0.40" },
-	float = true,
+	-- size = { "max(monitor_w, monitor_h)*0.40", "min(monitor_w, monitor_h)*0.40" },
+	-- float = true,
 })
 
 hl.window_rule({
@@ -87,7 +87,7 @@ hl.window_rule({
 		title = "negative:^(Moving.*|Create New.*|Extract.*|Compress.*|Copying.*|Progress.*|Configure.*|Properties.*|Choose\\sApplication.*)$",
 	},
 	-- float = true,
-	size = { "max(monitor_w, monitor_h)*0.60", "min(monitor_w, monitor_h)*0.65" },
+	-- size = { "max(monitor_w, monitor_h)*0.60", "min(monitor_w, monitor_h)*0.65" },
 })
 
 hl.window_rule({
@@ -99,13 +99,21 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "qbittorrent-main",
+	match = {
+		class = "^(org\\.qbittorrent\\.qBittorrent)$",
+		title = "qBittorrent v.*",
+	},
+})
+
+hl.window_rule({
 	name = "qbittorrent-popups",
 	match = {
-		initial_class = "^(org\\.qbittorrent\\.qBittorrent)$",
+		class = "^(org\\.qbittorrent\\.qBittorrent)$",
+		title = "negative:qBittorrent v.*",
 	},
 	float = true,
 	center = true,
-	size = "1372 919",
 })
 
 hl.window_rule({

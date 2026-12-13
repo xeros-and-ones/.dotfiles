@@ -400,7 +400,7 @@ source = "builtin"
 wallpaper_scheme = "faithful"
 
     [theme.templates]
-    builtin_ids = [ "alacritty", "btop", "emacs", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "luciole", "qt" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "luciole", "qt" ]
     community_ids = [ "gimp", "hyprtoolkit", "bat", "fzf" ]
 
         [theme.templates.user.kvantum_kvconfig]
