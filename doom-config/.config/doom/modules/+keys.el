@@ -312,6 +312,8 @@
  (:after vterm
   :map vterm-mode-map
   "M-e" nil ; Unbind
+  "M-l" #'vterm-clear
+  "M-k" #'evil-window-up
   "M-w" #'+workspace/close-window-or-workspace)
 
 

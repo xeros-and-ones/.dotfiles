@@ -53,6 +53,7 @@
 
 
 (setq markdown-fontify-code-blocks-natively t)
+(setq vterm-shell "/bin/zsh")
 
 (remove-hook 'text-mode-hook #'auto-fill-mode)
 
