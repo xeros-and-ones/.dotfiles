@@ -102,6 +102,7 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 address = "cairo, egypt"
 
 [lockscreen]
+blur_intensity = 0.3499999921768904
 transition = [ "disc" ]
 
 [lockscreen_widgets]
@@ -111,10 +112,10 @@ widget_order = [
     "lockscreen-login-box@eDP-1",
     "lockscreen-login-box@HDMI-A-1",
     "lockscreen-widget-0000000000000001",
-    "lockscreen-widget-0000000000000002",
-    "lockscreen-widget-0000000000000003",
     "lockscreen-login-box@WAYLAND-1",
-    "lockscreen-login-box@FALLBACK"
+    "lockscreen-login-box@FALLBACK",
+    "lockscreen-widget-0000000000000004",
+    "lockscreen-widget-0000000000000006"
 ]
 
     [lockscreen_widgets.grid]
@@ -153,9 +154,9 @@ widget_order = [
 
     [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
     box_height = 70.0
-    box_width = 272.0
+    box_width = 341.38671875
     cx = 960.0
-    cy = 604.0
+    cy = 639.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -164,19 +165,19 @@ widget_order = [
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
         background_color = "surface_container"
-        background_opacity = 0.88
+        background_opacity = 0.3
         background_radius = 25.0
         center_password_text = true
-        input_opacity = 1.0
+        input_opacity = 0.75
         input_radius = 32.0
         layout = "compact"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
-        show_media_controls = false
+        show_media_controls = true
         show_password_reveal = false
-        show_session_buttons = true
+        show_session_buttons = false
         show_unlock_hint = false
         show_weather = false
 
@@ -239,10 +240,10 @@ widget_order = [
         show_weather = true
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
-    box_height = 256.0
-    box_width = 528.0
+    box_height = 160.0
+    box_width = 544.0
     cx = 960.0
-    cy = 268.0
+    cy = 172.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -254,7 +255,7 @@ widget_order = [
         background_opacity = 0.0
         circle = true
         clock_style = "digital"
-        color = "primary"
+        color = "#CECECE"
         font_family = ""
         format = "{:%I:%M %p}"
         shadow = true
@@ -297,6 +298,60 @@ widget_order = [
         background_radius = 32
         hide_when_no_media = true
         layout = "horizontal"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
+    box_height = 96.0
+    box_width = 480.0
+    cx = 960.0
+    cy = 252.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
+        background = false
+        background_opacity = 0.0
+        center_text = true
+        circle = true
+        clock_style = "digital"
+        color = "on_surface"
+        font_family = ""
+        format = "{:%A, %b} {:%d, %m, %Y}"
+        shadow = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000005]
+    box_height = 128.0
+    box_width = 288.0
+    cx = 960.0
+    cy = 639.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "media_player"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000005.settings]
+        audio_visualizer = true
+        background_opacity = 0.0
+        hide_when_no_media = true
+        layout = "horizontal"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 960.0
+    cy = 364.25
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "weather"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
+        background_opacity = 0.0
+        show_forecast = true
 
 [plugins]
 enabled = []
@@ -391,12 +446,12 @@ time_format = "{:%-I:%M %p}"
 gpu_poll_seconds = 2
 
 [theme]
-builtin = "Kanagawa"
+builtin = "Ayu"
 community_palette = "Vesper"
-custom_palette = "Vesper"
+custom_palette = "Seoul256%20Hard"
 mode = "dark"
 shell_mode = "dark"
-source = "builtin"
+source = "custom"
 wallpaper_scheme = "faithful"
 
     [theme.templates]
@@ -417,26 +472,26 @@ directory = "/home/xero/Pictures/Walls"
 transition = [ "disc", "fade", "pixel" ]
 
     [wallpaper.automation]
-    enabled = false
+    enabled = true
     interval_seconds = 300
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/xero/Pictures/Walls/60692_photo_manipulation_polyscapes.jpg"
+    path = "/home/xero/Pictures/Walls/4nby3f6eimr01.png"
 
     [wallpaper.last]
-    path = "/home/xero/Pictures/Walls/60692_photo_manipulation_polyscapes.jpg"
+    path = "/home/xero/Pictures/Walls/4nby3f6eimr01.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/xero/Pictures/Walls/60692_photo_manipulation_polyscapes.jpg"
+    path = "/home/xero/Pictures/Walls/4nby3f6eimr01.png"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/xero/Pictures/Wallpapers/1gmk63r4amg31.png"
 
     [[wallpaper.favorite]]
-    builtin_palette = "Kanagawa"
-    palette_source = "builtin"
-    path = "/home/xero/Pictures/Wallpapers/wallhaven-1j6xyv.jpg"
+    custom_palette = "Seoul256%20Hard"
+    palette_source = "custom"
+    path = "/home/xero/Pictures/Walls/mXxD9kh.jpg"
     theme_mode = "dark"
 
 [widget.active_window]
