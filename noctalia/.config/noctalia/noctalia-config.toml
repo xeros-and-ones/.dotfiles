@@ -156,7 +156,7 @@ widget_order = [
     box_height = 70.0
     box_width = 341.38671875
     cx = 960.0
-    cy = 639.0
+    cy = 607.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -243,7 +243,7 @@ widget_order = [
     box_height = 160.0
     box_width = 544.0
     cx = 960.0
-    cy = 172.0
+    cy = 332.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -303,7 +303,7 @@ widget_order = [
     box_height = 96.0
     box_width = 480.0
     cx = 960.0
-    cy = 252.0
+    cy = 412.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -342,7 +342,7 @@ widget_order = [
     box_height = 0.0
     box_width = 0.0
     cx = 960.0
-    cy = 364.25
+    cy = 763.75
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -350,7 +350,7 @@ widget_order = [
     type = "weather"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
-        background_opacity = 0.0
+        background_opacity = 0.1
         show_forecast = true
 
 [plugins]
@@ -477,13 +477,13 @@ transition = [ "disc", "fade", "pixel" ]
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/xero/Pictures/Walls/4nby3f6eimr01.png"
+    path = "/home/xero/Pictures/Walls/White_Storm_troopers.png"
 
     [wallpaper.last]
-    path = "/home/xero/Pictures/Walls/4nby3f6eimr01.png"
+    path = "/home/xero/Pictures/Walls/White_Storm_troopers.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/xero/Pictures/Walls/4nby3f6eimr01.png"
+    path = "/home/xero/Pictures/Walls/White_Storm_troopers.png"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/xero/Pictures/Wallpapers/1gmk63r4amg31.png"

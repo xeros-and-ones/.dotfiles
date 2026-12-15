@@ -136,6 +136,16 @@ hl.window_rule({
 	focus_on_activate = true,
 })
 
+hl.window_rule({
+	name = "Browser's Task Manager",
+	match = {
+		initial_title = "^(Task Manager( - (Helium|Brave|Thorium))?)$",
+	},
+	float = true,
+	center = true,
+	persistent_size = true,
+})
+
 -- Opacity Overrides ---------------------------------------------------------------------------
 hl.window_rule({ match = { class = "^(firefox|zen)$" }, opacity = "1.0 override" })
 hl.window_rule({
