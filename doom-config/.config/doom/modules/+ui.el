@@ -1,7 +1,7 @@
 ;;; +ui.el -*- lexical-binding: t; -*-
 
 ;; Theme and Font Configuration
-(setq doom-theme 'doom-ayu-dark
+(setq doom-theme 'doom-tomorrow-night
       doom-themes-enable-bold t
       doom-themes-enable-italic t
       doom-font (font-spec :family "Google Sans Code NF" :size 16 :weight 'semi-bold)
