@@ -106,14 +106,9 @@ alias chadconf="cd ~/.dotfiles/XeroChad/ && nvim"
 alias vd='deactivate'
 alias stows='stow -vSt ~'
 alias stowd='stow -vDt ~'
-alias z='zellij'
-alias zd='zellij attach default -c'
+alias zel='zellij'
+alias zeld='zellij attach default -c'
 alias soz='source ~/.config/zsh/.zshrc'
-
-alias -g ...='../..'
-alias -g ....='../../..'
-alias -g .....='../../../..'
-alias -g ......='../../../../..'
 
 alias -- -='cd -'
 alias 1='cd -1'
@@ -248,3 +243,4 @@ source $ZPLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
 ###############################################################
 eval "$(oh-my-posh init zsh --config $ZDOTDIR/xero.omp.json)"
 eval "$(direnv hook zsh)"
+eval "$(zoxide init zsh)"

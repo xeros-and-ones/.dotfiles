@@ -76,14 +76,14 @@ menu_blur_radius=10
 tooltip_blur_radius=10
 
 [GeneralColors]
-window.color=#1c1c1c
-base.color=#3a3a3a
-alt.base.color=#212121
-button.color=#454545
-light.color=#454545
-mid.light.color=#262626
-dark.color=#1c1c1c
-mid.color=#212121
+window.color=#000000
+base.color=#242424
+alt.base.color=#090909
+button.color=#2e2e2e
+light.color=#2e2e2e
+mid.light.color=#101111
+dark.color=#000000
+mid.color=#090909
 highlight.color=#d5a55f
 inactive.highlight.color=#e9c796
 text.color=#d0d0d0

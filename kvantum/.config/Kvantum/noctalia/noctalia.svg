@@ -13,8 +13,8 @@
    xmlns:svg="http://www.w3.org/2000/svg">
   <sodipodi:namedview
      id="namedview434"
-     pagecolor="#454545"
-     bordercolor="#454545"
+     pagecolor="#2e2e2e"
+     bordercolor="#2e2e2e"
      borderopacity="1.0"
      inkscape:showpageshadow="2"
      inkscape:pageopacity="0.0"
@@ -174,7 +174,7 @@
        opacity="0"
        id="rect4" />
     <g
-       fill="#454545"
+       fill="#2e2e2e"
        id="g5">
       <path
          d="m214.62 670-1.75 1 2.25 3.9063 1.75-1zm20.75 0-2.25 3.9063 1.75 1 2.25-3.9063zm-32.875 19v2h4.5v-2zm40.5 0v2h4.5v-2zm-27.875 16.094-2.25 3.9062 1.75 1 2.25-3.9062zm19.75 0-1.75 1 2.25 3.9062 1.75-1z"
@@ -230,7 +230,7 @@
        y="1039"
        width="1.75"
        height="32"
-       fill="#454545"
+       fill="#2e2e2e"
        id="rect8" />
   </g>
   <rect
@@ -253,7 +253,7 @@
      y="789.99"
      width="5"
      height="1"
-     fill="#454545" />
+     fill="#2e2e2e" />
   <g
      id="resize-grip-normal"
      transform="translate(86.5,-88)"
@@ -322,7 +322,7 @@
        y="1039"
        width="1.75"
        height="32"
-       fill="#454545"
+       fill="#2e2e2e"
        id="rect12" />
   </g>
   <use
@@ -1086,7 +1086,7 @@
   <path
      id="titlebar-normal"
      d="m223.93 399.69v32h32v-32z"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <use
      id="titlebar-focused"
      transform="translate(1.4175e-6 -45)"
@@ -2804,13 +2804,13 @@
        cx="306"
        cy="416"
        r="5"
-       fill="#121212"
+       fill="#000000"
        id="circle159" />
     <circle
        cx="306"
        cy="416"
        r="3"
-       fill="#121212"
+       fill="#000000"
        id="circle160" />
   </g>
   <g
@@ -2884,11 +2884,11 @@
        id="rect163" />
     <path
        d="m306 433c-2.7614 0-5 2.2386-5 5s2.2386 5 5 5c1.3405-2e-3 2.6239-0.54097 3.5625-1.498 4e-3 -2e-3 0.01-5e-3 0.0137-8e-3l3.4238-3.494-3.4004-3.4707c-2e-3 -2e-3 -6e-3 -3e-3 -8e-3 -6e-3 -0.94146-0.97319-2.2373-1.5229-3.5916-1.5233z"
-       fill="#121212"
+       fill="#000000"
        id="path163" />
     <path
        d="m306 435c-1.6796 1e-3 -2.998 1.3201-2.998 3s1.3184 2.999 2.998 3c0.80472-2e-3 1.5735-0.32413 2.1367-0.89844a2.0002 2.0002 0 0 1 0.0664-0.0645l1.998-2.0371-1.998-2.0371a2.0002 2.0002 0 0 1-0.0664-0.0645c-0.56325-0.57431-1.332-0.89644-2.1367-0.89844z"
-       fill="#121212"
+       fill="#000000"
        id="path164" />
   </g>
   <g
@@ -3017,14 +3017,14 @@
   <path
      id="tabframe-normal"
      d="m269.63 489.41v32h32v-32z"
-     fill="#1c1c1c"
+     fill="#000000"
      opacity=".8" />
   <g
      id="tabframe-normal-left"
      transform="matrix(.8 0 0 .98462 248.63 441.41)">
     <path
        d="m26.25 81.251v-32.5h-5v32.5z"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="path169" />
     <path
@@ -3037,7 +3037,7 @@
      transform="matrix(.8 0 0 .8 248.63 452.41)">
     <path
        d="m26.25 41.252h-5v5h5z"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="path171" />
     <path
@@ -3050,7 +3050,7 @@
      transform="matrix(-.8 0 0 .98462 322.64 441.41)">
     <path
        d="m26.25 81.251v-32.5h-5v32.5z"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="path173" />
     <path
@@ -3063,7 +3063,7 @@
      transform="matrix(-.8 0 0 .8 322.64 452.41)">
     <path
        d="m26.25 41.252h-5v5h5z"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="path175" />
     <path
@@ -3076,7 +3076,7 @@
      transform="matrix(0 .8 -.98462 0 349.63 468.41)">
     <path
        d="m26.25 81.251v-32.5h-5v32.5z"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="path177" />
     <path
@@ -3089,7 +3089,7 @@
      transform="matrix(0 -.8 .98462 0 221.63 542.41)">
     <path
        d="m26.25 81.251v-32.5h-5v32.5z"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="path179" />
     <path
@@ -3102,7 +3102,7 @@
      transform="matrix(0 -.8 .8 0 232.63 542.41)">
     <path
        d="m26.25 41.252h-5v5h5z"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="path181" />
     <path
@@ -3115,7 +3115,7 @@
      transform="matrix(-.8 0 0 -.8 322.63 558.41)">
     <path
        d="m26.25 41.252h-5v5h5z"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="path183" />
     <path
@@ -3136,7 +3136,7 @@
        id="rect184" />
     <path
        d="m227.24 689h-2.2462v2h2.2462zm-4.4924 0h-2.2461v2h2.2461z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path185" />
   </g>
   <g
@@ -3256,7 +3256,7 @@
        id="path190" />
     <path
        d="m155 1090c-2.5 0-4.5 1.638-4.5 3.638v7.362h4.5z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path191" />
   </g>
   <g
@@ -3268,7 +3268,7 @@
        id="path192" />
     <path
        d="m150.5 1101v16.5h4.5v-16.5z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path193" />
   </g>
   <g
@@ -3283,7 +3283,7 @@
        id="rect193" />
     <path
        d="m225 671.25v7.2528h9.5c0-4.3516-3.7857-7.2528-9.5-7.2528z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path194" />
   </g>
   <g
@@ -3298,7 +3298,7 @@
        id="rect194" />
     <path
        d="m225 671.25c-5.7143 0-9.5 2.9012-9.5 7.2527h9.5z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path195" />
   </g>
   <g
@@ -3313,7 +3313,7 @@
        id="rect195" />
     <path
        d="m215.5 678.5v23h9.5v-23z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path196" />
   </g>
   <g
@@ -3328,7 +3328,7 @@
        id="rect196" />
     <path
        d="m225 678.5v23h9.5v-23z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path197" />
   </g>
   <g
@@ -3433,7 +3433,7 @@
        id="rect203" />
     <path
        d="m225 671.25v7.2528h9.5c0-4.3516-3.7857-7.2528-9.5-7.2528z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path204" />
   </g>
   <g
@@ -3448,7 +3448,7 @@
        id="rect204" />
     <path
        d="m225 671.25c-5.7143 0-9.5 2.9012-9.5 7.2527h9.5z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path205" />
   </g>
   <g
@@ -3460,7 +3460,7 @@
        id="path206" />
     <path
        d="m155 1090c-2.5 0-4.4728 1.6382-4.5 3.638v7.362h4.5z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path207" />
   </g>
   <g
@@ -3472,7 +3472,7 @@
        id="path208" />
     <path
        d="m150.5 1101v16.5h4.5v-16.5z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path209" />
   </g>
   <g
@@ -3484,7 +3484,7 @@
        id="path210" />
     <path
        d="m155 1090c-2.5 0-4.5 1.638-4.5 3.638v7.362h4.5z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path211" />
   </g>
   <g
@@ -3496,7 +3496,7 @@
        id="path212" />
     <path
        d="m155 1090c-2.5 0-4.5 1.638-4.5 3.638v7.362h4.5z"
-       fill="#454545"
+       fill="#2e2e2e"
        id="path213" />
   </g>
   <rect
@@ -3505,7 +3505,7 @@
      y="913.19"
      width="30"
      height="30"
-     fill="#1c1c1c"
+     fill="#000000"
      opacity=".6" />
   <g
      transform="translate(1.9327 -256.81)"
@@ -3633,7 +3633,7 @@
      y="913.19"
      width="30"
      height="30"
-     fill="#1c1c1c"
+     fill="#000000"
      opacity=".6" />
   <g
      id="common-normal-top"
@@ -3641,7 +3641,7 @@
     <path
        transform="scale(1,-1)"
        d="m610-369.03h40v1h-40z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path214" />
   </g>
   <rect
@@ -3657,7 +3657,7 @@
      transform="translate(-371.55 537.16)">
     <path
        d="m609 368.03c-1.1017 0-0.99736-0.10427-0.99736 0.99736h0.99736z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path215" />
   </g>
   <g
@@ -3665,7 +3665,7 @@
      transform="translate(-371.55 537.16)">
     <path
        d="m651 368.03c1.1016 0 0.99736-0.10427 0.99736 0.99736h-0.99736z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path216" />
   </g>
   <g
@@ -3674,7 +3674,7 @@
     <path
        transform="matrix(0,-1,-1,0,0,0)"
        d="m-410.03-609h40v0.99998h-40z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path217" />
   </g>
   <g
@@ -3683,7 +3683,7 @@
     <path
        transform="matrix(0,1,1,0,0,0)"
        d="m370.03 651h40v1h-40z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path218" />
   </g>
   <g
@@ -3691,7 +3691,7 @@
      transform="translate(-371.55 537.16)">
     <path
        d="m610 411.03h40v0.99986h-40z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path219" />
   </g>
   <g
@@ -3699,7 +3699,7 @@
      transform="translate(-371.55 537.16)">
     <path
        d="m609 412.03c-1.1017 0-0.99736 0.10447-0.99736-0.99735h0.99736z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path220" />
   </g>
   <g
@@ -3707,7 +3707,7 @@
      transform="translate(-371.55 537.16)">
     <path
        d="m651 412.03c1.1016 0 0.99736 0.10447 0.99736-0.99735h-0.99736z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path221" />
   </g>
   <g
@@ -3719,7 +3719,7 @@
        id="path222" />
     <path
        d="m172 921.5h-2l1e-4 -6h2z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path223" />
   </g>
   <use
@@ -3740,7 +3740,7 @@
     <path
        transform="scale(1,-1)"
        d="m610-369.03h40v1h-40z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path224" />
   </g>
   <rect
@@ -3756,7 +3756,7 @@
      transform="translate(-318.51 536.8)">
     <path
        d="m609 368.03c-1.1017 0-0.99736-0.10427-0.99736 0.99736h0.99736z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path225" />
   </g>
   <g
@@ -3764,7 +3764,7 @@
      transform="translate(-318.51 536.8)">
     <path
        d="m651 368.03c1.1016 0 0.99736-0.10427 0.99736 0.99736h-0.99736z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path226" />
   </g>
   <g
@@ -3773,7 +3773,7 @@
     <path
        transform="matrix(0,-1,-1,0,0,0)"
        d="m-410.03-609h40v0.99998h-40z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path227" />
   </g>
   <g
@@ -3782,7 +3782,7 @@
     <path
        transform="matrix(0,1,1,0,0,0)"
        d="m370.03 651h40v1h-40z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path228" />
   </g>
   <g
@@ -3790,7 +3790,7 @@
      transform="translate(-318.51 536.8)">
     <path
        d="m610 411.03h40v0.99986h-40z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path229" />
   </g>
   <g
@@ -3798,7 +3798,7 @@
      transform="translate(-318.51 536.8)">
     <path
        d="m609 412.03c-1.1017 0-0.99736 0.10447-0.99736-0.99735h0.99736z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path230" />
   </g>
   <g
@@ -3806,21 +3806,21 @@
      transform="translate(-318.51 536.8)">
     <path
        d="m651 412.03c1.1016 0 0.99736 0.10447 0.99736-0.99735h-0.99736z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path231" />
   </g>
   <path
      id="header-normal-bottom"
      d="m78 116.88h-6v6h6z"
-     fill="#1c1c1c" />
+     fill="#000000" />
   <path
      id="header-normal-bottomleft"
      d="m84 116.88h-6v6h6z"
-     fill="#1c1c1c" />
+     fill="#000000" />
   <path
      id="header-normal-bottomright"
      d="m90 116.88h-6v6h6z"
-     fill="#1c1c1c" />
+     fill="#000000" />
   <path
      id="header-normal-left"
      d="m90 110.88v-6h-6v6z"
@@ -3832,34 +3832,34 @@
   <path
      id="header-normal-top"
      d="m78 110.88h-6v6h6z"
-     fill="#1c1c1c" />
+     fill="#000000" />
   <path
      id="header-normal-topright"
      d="m84 110.88h-6v6h6z"
-     fill="#1c1c1c" />
+     fill="#000000" />
   <path
      id="header-normal-topleft"
      d="m90 110.88h-6v6h6z"
-     fill="#1c1c1c" />
+     fill="#000000" />
   <path
      id="header-normal"
      d="m78 110.88v-6h-6v6z"
-     fill="#1c1c1c" />
+     fill="#000000" />
   <path
      id="header-separator"
      d="m72 104.88h-6v6h6z"
-     fill="#1c1c1c" />
+     fill="#000000" />
   <path
      id="menu-normal"
      d="m118 481h48v48h-48z"
-     style="fill:#1c1c1c" />
+     style="fill:#000000" />
   <g
      id="menu-normal-left"
      transform="matrix(1.6667 0 0 1 -85.767 -222.75)">
     <path
        d="m116.26 703.75h6v48h-6z"
        id="path232"
-       style="fill:#1c1c1c" />
+       style="fill:#000000" />
   </g>
   <g
      id="menu-normal-topleft"
@@ -3867,7 +3867,7 @@
     <path
        d="m122.26 698.75c-3.3229 1e-3 -5.9977 2.6768-5.9977 6h6z"
        id="path233"
-       style="fill:#1c1c1c" />
+       style="fill:#000000" />
   </g>
   <g
      id="menu-normal-top"
@@ -3875,7 +3875,7 @@
     <path
        d="m116.26 703.75h6v48h-6z"
        id="path234"
-       style="fill:#1c1c1c" />
+       style="fill:#000000" />
   </g>
   <g
      id="menu-normal-topright"
@@ -3883,7 +3883,7 @@
     <path
        d="m122.26 698.75c-3.3229 1e-3 -5.9977 2.6768-5.9977 6h6z"
        id="path235"
-       style="fill:#1c1c1c" />
+       style="fill:#000000" />
   </g>
   <g
      id="menu-normal-right"
@@ -3891,7 +3891,7 @@
     <path
        d="m116.26 703.75h6v48h-6z"
        id="path236"
-       style="fill:#1c1c1c" />
+       style="fill:#000000" />
   </g>
   <g
      id="menu-normal-bottomright"
@@ -3899,7 +3899,7 @@
     <path
        d="m122.26 698.75c-3.3229 1e-3 -5.9977 2.6768-5.9977 6h6z"
        id="path237"
-       style="fill:#1c1c1c" />
+       style="fill:#000000" />
   </g>
   <g
      id="menu-normal-bottom"
@@ -3907,16 +3907,16 @@
     <path
        d="m116.26 703.75h6v48h-6z"
        id="path238"
-       style="fill:#1c1c1c" />
+       style="fill:#000000" />
   </g>
   <g
      id="menu-normal-bottomleft"
      transform="matrix(0 -1.6667 1.6667 0 -1056.6 732.77)">
     <path
        d="m122.26 698.75c-3.3229 1e-3 -5.9977 2.6768-5.9977 6h6z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path239"
-       style="fill:#1c1c1c" />
+       style="fill:#000000" />
   </g>
   <g
      id="menu-shadow-top"
@@ -3924,7 +3924,7 @@
     <path
        d="m 62.75,875.45933 h 50 v 9.99013 h -50 z"
        id="path240"
-       style="stroke-width:0.755923;fill:#1c1c1c;fill-opacity:1" />
+       style="stroke-width:0.755923;fill:#000000;fill-opacity:1" />
     <rect
        transform="scale(1,-1)"
        x="62.75"
@@ -3944,7 +3944,7 @@
     <path
        d="m 54.743966,883.44 v 50.01 l 9.996025,10e-6 v -50.01 z"
        id="path241"
-       style="fill:#1c1c1c;fill-opacity:1" />
+       style="fill:#000000;fill-opacity:1" />
     <rect
        transform="rotate(90)"
        x="883.44"
@@ -3964,7 +3964,7 @@
     <path
        d="m 112.75,937.45073 h -50 v -9.99985 h 50 z"
        id="path242"
-       style="fill:#1c1c1c;fill-opacity:1" />
+       style="fill:#000000;fill-opacity:1" />
     <rect
        x="62.75"
        y="937.45001"
@@ -4032,7 +4032,7 @@
     <path
        d="m 120.751,885.4503 a 10,10 0 0 0 -10,-10 v 10 z"
        id="path244"
-       style="fill-rule:nonzero;shape-rendering:auto;fill:#1c1c1c;fill-opacity:1" />
+       style="fill-rule:nonzero;shape-rendering:auto;fill:#000000;fill-opacity:1" />
   </g>
   <g
      id="menu-shadow-bottomleft"
@@ -4046,7 +4046,7 @@
     <path
        d="m 120.751,885.4503 a 10,10 0 0 0 -10,-10 v 10 z"
        id="path246"
-       style="fill-rule:nonzero;shape-rendering:auto;fill:#1c1c1c;fill-opacity:1" />
+       style="fill-rule:nonzero;shape-rendering:auto;fill:#000000;fill-opacity:1" />
   </g>
   <path
      id="menuitem-normal-top"
@@ -4109,18 +4109,18 @@
   <path
      id="window-normal"
      d="m380 814.26h30v30h-30z"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <path
      id="window-normal-inactive"
      d="m412 814.26h30v30h-30z"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <rect
      id="menubar-normal"
      x="307.53"
      y="359.27"
      width="20"
      height="20"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <rect
      id="menubar-normal-left"
      transform="rotate(90)"
@@ -4128,7 +4128,7 @@
      y="-307.53"
      width="20"
      height="5"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <rect
      id="menubar-normal-topleft"
      transform="rotate(90)"
@@ -4136,14 +4136,14 @@
      y="-307.53"
      width="5"
      height="5"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <rect
      id="menubar-normal-top"
      x="307.53"
      y="354.27"
      width="20"
      height="5"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <rect
      id="menubar-normal-right"
      transform="rotate(90)"
@@ -4151,7 +4151,7 @@
      y="-332.53"
      width="20"
      height="5"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <rect
      id="menubar-normal-topright"
      transform="rotate(90)"
@@ -4159,7 +4159,7 @@
      y="-332.53"
      width="5"
      height="5"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <g
      id="menubar-normal-bottomleft"
      transform="translate(2.5269 -237.73)">
@@ -4169,7 +4169,7 @@
        width="5"
        height="4"
        id="rect246"
-       style="fill:#1c1c1c;fill-opacity:1" />
+       style="fill:#000000;fill-opacity:1" />
     <g
        transform="matrix(.25 0 0 1 223.75 0)"
        id="g247">
@@ -4188,10 +4188,10 @@
        width="5"
        height="4"
        id="rect247"
-       style="fill:#1c1c1c;fill-opacity:1" />
+       style="fill:#000000;fill-opacity:1" />
     <g
        transform="matrix(.25 0 0 1 248.75 0)"
-       fill="#454545"
+       fill="#2e2e2e"
        id="g248">
       <path
          d="m305 621h20v-3h-20z"
@@ -4208,7 +4208,7 @@
        width="20"
        height="4"
        id="rect248"
-       style="fill:#1c1c1c;fill-opacity:1" />
+       style="fill:#000000;fill-opacity:1" />
     <rect
        x="305"
        y="618"
@@ -4223,7 +4223,7 @@
      y="359.27"
      width="20"
      height="20"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-left"
      transform="rotate(90)"
@@ -4231,7 +4231,7 @@
      y="-342.53"
      width="20"
      height="5"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-topleft"
      transform="rotate(90)"
@@ -4239,14 +4239,14 @@
      y="-342.53"
      width="5"
      height="5"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-top"
      x="342.53"
      y="354.27"
      width="20"
      height="5"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-right"
      transform="rotate(90)"
@@ -4254,7 +4254,7 @@
      y="-367.53"
      width="20"
      height="5"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-topright"
      transform="rotate(90)"
@@ -4262,7 +4262,7 @@
      y="-367.53"
      width="5"
      height="5"
-     style="fill:#1c1c1c;fill-opacity:1" />
+     style="fill:#000000;fill-opacity:1" />
   <g
      id="menubar-normal-inactive-bottomleft"
      transform="translate(37.527 -237.73)">
@@ -4272,7 +4272,7 @@
        width="5"
        height="4"
        id="rect250"
-       style="fill:#1c1c1c;fill-opacity:1" />
+       style="fill:#000000;fill-opacity:1" />
     <g
        transform="matrix(.25 0 0 1 223.75 0)"
        id="g250">
@@ -4291,10 +4291,10 @@
        width="5"
        height="4"
        id="rect251"
-       style="fill:#1c1c1c;fill-opacity:1" />
+       style="fill:#000000;fill-opacity:1" />
     <g
        transform="matrix(.25 0 0 1 248.75 0)"
-       fill="#454545"
+       fill="#2e2e2e"
        id="g251">
       <path
          d="m305 621h20v-3h-20z"
@@ -4311,7 +4311,7 @@
        width="20"
        height="4"
        id="rect252"
-       style="fill:#1c1c1c;fill-opacity:1" />
+       style="fill:#000000;fill-opacity:1" />
     <rect
        x="305"
        y="618"
@@ -4394,11 +4394,11 @@
      fill-rule="evenodd">
     <g
        transform="matrix(1 0 0 .57142 -127.25 735.45)"
-       fill="#1c1c1c"
+       fill="#000000"
        id="g261">
       <path
          d="m190.36 252.46h50v10.5h-50z"
-         fill="#1c1c1c"
+         fill="#000000"
          id="path261" />
     </g>
     <g
@@ -4427,17 +4427,17 @@
       <path
          transform="rotate(-90,33.97,445.97)"
          d="m426 408v7a6 6 0 0 1 6 6h7c-1e-4 -8.0772-4.9229-13-13-13z"
-         color="#1c1c1c"
+         color="#000000"
          color-rendering="auto"
          fill="url(#radialGradient4124)"
          image-rendering="auto"
          opacity=".01"
-         solid-color="#1c1c1c"
+         solid-color="#000000"
          style="isolation:auto;mix-blend-mode:normal"
          id="path262" />
       <path
          d="m9.0003 47.939a6 6 0 0 0-6 6h6z"
-         fill="#1c1c1c"
+         fill="#000000"
          id="path263" />
     </g>
   </g>
@@ -4447,11 +4447,11 @@
      fill-rule="evenodd">
     <g
        transform="matrix(.57143 0 0 1 -24.393 624.45)"
-       fill="#1c1c1c"
+       fill="#000000"
        id="g264">
       <path
          d="m246.98 259v50l-10.5 1e-5v-50z"
-         fill="#1c1c1c"
+         fill="#000000"
          id="path264" />
     </g>
     <g
@@ -4474,11 +4474,11 @@
      fill-rule="evenodd">
     <g
        transform="matrix(.57143 0 0 1 -45.822 624.45)"
-       fill="#1c1c1c"
+       fill="#000000"
        id="g266">
       <path
          d="m182.98 259v50l10.5 1e-5v-50z"
-         fill="#1c1c1c"
+         fill="#000000"
          id="path265" />
     </g>
     <g
@@ -4501,11 +4501,11 @@
      fill-rule="evenodd">
     <g
        transform="matrix(-1 0 0 -.57142 302.75 1081.5)"
-       fill="#1c1c1c"
+       fill="#000000"
        id="g268">
       <path
          d="m190.01 252.09h50v10.5h-50z"
-         fill="#1c1c1c"
+         fill="#000000"
          id="path267" />
     </g>
     <g
@@ -4578,7 +4578,7 @@
          id="path269" />
       <path
          d="m9.0003 47.939a6 6 0 0 0-6 6h6z"
-         fill="#1c1c1c"
+         fill="#000000"
          id="path270" />
     </g>
   </g>
@@ -4604,7 +4604,7 @@
          id="path271" />
       <path
          d="m9.0003 47.939a6 6 0 0 0-6 6h6z"
-         fill="#1c1c1c"
+         fill="#000000"
          id="path272" />
     </g>
   </g>
@@ -4630,7 +4630,7 @@
          id="path273" />
       <path
          d="m9.0003 47.939a6 6 0 0 0-6 6h6z"
-         fill="#1c1c1c"
+         fill="#000000"
          id="path274" />
     </g>
   </g>
@@ -6184,7 +6184,7 @@
        id="path393" />
     <path
        d="m1-80c-3.324 0-6 2.676-6 6h6z"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="path394" />
     <rect
@@ -6217,7 +6217,7 @@
        y="-80.667"
        width="26"
        height="6.6668"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        stroke-width="1.0541"
        id="rect396" />
@@ -6238,7 +6238,7 @@
        y="-74"
        width="26"
        height="26"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="rect398" />
   </g>
@@ -6256,7 +6256,7 @@
        y="-80"
        width="26"
        height="6"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="rect399" />
     <rect
@@ -6275,7 +6275,7 @@
        y="-80"
        width="26"
        height="6"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="rect401" />
     <rect
@@ -6294,7 +6294,7 @@
        y="-80"
        width="26"
        height="6"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="rect403" />
     <rect
@@ -6313,7 +6313,7 @@
        y="-80"
        width="26"
        height="6"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="rect405" />
     <rect
@@ -6332,7 +6332,7 @@
        y="-74"
        width="26"
        height="26"
-       fill="#1c1c1c"
+       fill="#000000"
        opacity=".8"
        id="rect407" />
   </g>
@@ -6483,7 +6483,7 @@
        id="path418" />
     <path
        d="m265.5 865h-0.5v2h0.5z"
-       fill="#1c1c1c"
+       fill="#000000"
        id="path419" />
   </g>
   <use

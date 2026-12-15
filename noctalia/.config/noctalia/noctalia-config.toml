@@ -450,6 +450,7 @@ builtin = "Ayu"
 community_palette = "Vesper"
 custom_palette = "Seoul256%20Hard"
 mode = "dark"
+pure_black_dark = true
 shell_mode = "dark"
 source = "custom"
 wallpaper_scheme = "faithful"
@@ -472,18 +473,18 @@ directory = "/home/xero/Pictures/Walls"
 transition = [ "disc", "fade", "pixel" ]
 
     [wallpaper.automation]
-    enabled = true
+    enabled = false
     interval_seconds = 300
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/xero/Pictures/Walls/White_Storm_troopers.png"
+    path = "/home/xero/Pictures/Walls/wallhaven-j5kzym.jpg"
 
     [wallpaper.last]
-    path = "/home/xero/Pictures/Walls/White_Storm_troopers.png"
+    path = "/home/xero/Pictures/Walls/wallhaven-j5kzym.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/xero/Pictures/Walls/White_Storm_troopers.png"
+    path = "/home/xero/Pictures/Walls/wallhaven-j5kzym.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/xero/Pictures/Wallpapers/1gmk63r4amg31.png"
