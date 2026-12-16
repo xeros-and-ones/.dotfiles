@@ -2,31 +2,31 @@
 gui:
   theme:
     activeBorderColor:
-      - "#81a2be"
+      - "#d5a55f"
       - bold
     inactiveBorderColor:
-      - "#b294bb"
+      - "#88b0d5"
     searchingActiveBorderColor:
-      - "#de935f"
+      - "#61afac"
       - bold
     optionsTextColor:
-      - "#969896"
+      - "#dadada"
     selectedLineBgColor:
-      - "#191c20"
+      - "#303030"
     inactiveViewSelectedLineBgColor:
       - bold
     cherryPickedCommitFgColor:
-      - "#969896"
+      - "#dadada"
     cherryPickedCommitBgColor:
-      - "#de935f"
+      - "#61afac"
     markedBaseCommitFgColor:
-      - "#de935f"
+      - "#61afac"
     markedBaseCommitBgColor:
-      - "#cc6666"
+      - "#ba3c38"
     unstagedChangesColor:
-      - "#cc6666"
+      - "#ba3c38"
     defaultFgColor:
-      - "#c5c8c6"
+      - "#d0d0d0"
   expandFocusedSidePanel: true
   nerdFontsVersion: "3"
   border: "rounded"
