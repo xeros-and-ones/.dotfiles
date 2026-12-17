@@ -1,0 +1,47 @@
+#compdef umbriel
+# zsh completion for umbriel: installed by packages, or load it with
+#   eval "$(umbriel completions zsh)"
+_umbriel() {
+  local -a lines values displays args
+  local line value description code=0
+  # `(Q)` removes the quoting zsh keeps in `words`, and `CURRENT` is the word the cursor is on, so a value with a
+  # space or a colon continues from where it left off and a cursor moved back completes the word it is on.
+  args=("${(@Q)words[2,CURRENT]}")
+  # `(Q)` cannot dequote a word whose quote is still open at the cursor, and the binary matches on the word as the
+  # shell reads it, so the one quote it leaves open is dropped; a quote the value carries inside stays.
+  if [[ -n $compstate[quote] ]]; then
+    if [[ $args[-1] == $compstate[quote]* ]]; then
+      args[-1]=${args[-1]#$compstate[quote]}
+    else
+      args[-1]=${args[-1]%$compstate[quote]}
+    fi
+  fi
+  lines=("${(@f)$(umbriel complete -- "${args[@]}" 2>/dev/null)}") || code=$?
+  if ((code == 2)); then
+    _path_files
+    return
+  fi
+  if ((code == 3)); then
+    _command_names
+    return
+  fi
+  for line in "${lines[@]}"; do
+    [[ -n $line ]] || continue
+    value=${line%%$'\t'*}
+    description=''
+    [[ $line == *$'\t'* ]] && description=${line#*$'\t'}
+    # `_describe` splits both arrays on an unescaped `:`, so a value that carries one (every window id is
+    # `app_id:title`) is escaped in the match array as well as in the description entry.
+    values+=("${value//:/\\:}")
+    displays+=("${value//:/\\:}:$description")
+  done
+  ((${#values})) || return
+  _describe -V 'umbriel' displays values
+}
+# Run when zsh autoloads or calls the function; at the top level of an eval, register instead. compadd is only
+# available inside a completion function, so calling it from the eval would fail.
+if [[ $funcstack[1] == _umbriel ]]; then
+  _umbriel "$@"
+elif (( $+functions[compdef] )); then
+  compdef _umbriel umbriel
+fi
