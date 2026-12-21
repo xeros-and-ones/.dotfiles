@@ -469,13 +469,13 @@ transition = [ "disc", "fade", "pixel" ]
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/xero/Pictures/Walls/Catppuccin/horizon.jpg"
+    path = "/home/xero/Pictures/Walls/Catppuccin/lightbulbs.jpg"
 
     [wallpaper.last]
-    path = "/home/xero/Pictures/Walls/Catppuccin/horizon.jpg"
+    path = "/home/xero/Pictures/Walls/Catppuccin/lightbulbs.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/xero/Pictures/Walls/Catppuccin/horizon.jpg"
+    path = "/home/xero/Pictures/Walls/Catppuccin/lightbulbs.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/xero/Pictures/Wallpapers/1gmk63r4amg31.png"
@@ -495,7 +495,7 @@ show_label = false
 
 [widget.clock]
 color = "on_surface"
-format = "{:%-I:%M %p}"
+format = "{:%I:%M %p}"
 tooltip_format = "{:%I:%M %p %A, %b, %d/%m/%Y}"
 vertical_format = "{:%I %M %p}"
 

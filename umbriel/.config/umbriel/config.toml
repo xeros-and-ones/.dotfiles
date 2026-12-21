@@ -232,6 +232,7 @@ sensitivity = 0.0
 "Mod+E" = { action = "spawn dolphin", repeat = false }
 "Mod+Shift+E" = { action = "spawn luciole", repeat = false }
 "Mod+T" = { action = "spawn qbittorrent", repeat = false }
+"Mod+C" = { action = "spawn emacsclient -c -a ''", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -339,9 +340,9 @@ sensitivity = 0.0
 # their most recently focused row when focus leaves and later returns.
 # https://docs.noctalia.dev/umbriel/layout/
 [layout]
-mode = "scrolling"                 # "scrolling", "dwindle", "master", or "stacking".
+mode = "dwindle"                   # "scrolling", "dwindle", "master", or "stacking".
 extent_presets = [0.5, 0.667, 1.0]
-client_maximize = "edges"          # "edges", "column"
+client_maximize = "column"         # "edges", "column"
 
 [layout.stacking]
 drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
@@ -537,6 +538,13 @@ name = "Torrent"
 home_output = "HDMI-A-1"
 persistent = false
 
+[[workspace]]
+name = "1"
+layout.mode = "scrolling"
+
+[[workspace]]
+name = "6"
+layout.mode = "stacking"
 # ==============================================================================
 # Layer rules
 # ==============================================================================
