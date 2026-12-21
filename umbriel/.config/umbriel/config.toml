@@ -95,8 +95,6 @@ workspaces = ["7", "8", "9"]
 [appearance.blur]
 enabled = true
 client_requests = true
-passes = 2
-radius = 5
 
 # Optional title bar with modifier-free dragging and floating frame resizing.
 [appearance.title_bar]
@@ -220,6 +218,8 @@ sensitivity = 0.0
 # Syntax: https://docs.noctalia.dev/umbriel/keybinds/
 # Actions: https://docs.noctalia.dev/umbriel/actions/
 [keybinds]
+
+"Mod+F12" = "spawn umbriel msg output-toggle eDP-1"
 
 # Applications and session
 "Mod+X" = { action = "spawn kitty", repeat = false }

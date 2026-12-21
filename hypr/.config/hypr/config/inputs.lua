@@ -10,7 +10,7 @@ hl.config({
         numlock_by_default = true,
 
         follow_mouse = 1,
-
+        accel_profile = "flat",
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 
         touchpad = {
