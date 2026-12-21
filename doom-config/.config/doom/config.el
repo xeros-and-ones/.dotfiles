@@ -14,7 +14,9 @@
 (delete-selection-mode 1)  ;; Delete selection when pasting
 (setq-default fill-column 120
               delete-by-moving-to-trash t
-              delete-trailing-lines t)
+              delete-trailing-lines t
+              scroll-margin 10
+              scroll-conservatively 101)
 
 ;; Security/annoyance reduction
 (advice-add 'risky-local-variable-p :override #'ignore)
@@ -533,27 +535,28 @@
 ;;; Core Keybindings
 (map!
  ;; Basic Navigation
- :gi "C-j" #'next-line
- :gi "C-k" #'previous-line
- :gi "C-h" #'backward-char
- :gi "C-l" #'forward-char
+ :i "M-j" #'next-line
+ :i "M-k" #'previous-line
+ :i "M-h" #'backward-char
+ :i "M-l" #'forward-char
  :gnvi "C-S-v" #'yank
  :gnmvi "C-e" #'doom/forward-to-last-non-comment-or-eol
  :gnmvi "C-a" #'doom/backward-to-bol-or-indent
+ :gi "C-k" #'kill-line
 
  ;; Conflict with vertico
  :g "C-SPC" nil :g "C-@" nil
  :gn "C-t" nil
 
  ;; Window Management
- "C-S-k"     #'evil-scroll-line-up
- "C-S-j"     #'evil-scroll-line-down
- "C-S-h"     #'+tabs:previous-or-goto
- "C-S-l"     #'+tabs:next-or-goto
- "M-h"       #'evil-window-left
- "M-l"       #'evil-window-right
- "M-j"       #'evil-window-down
- "M-k"       #'evil-window-up
+ :n "C-S-k"     #'evil-scroll-line-up
+ :n "C-S-j"     #'evil-scroll-line-down
+ :n "C-S-h"     #'+tabs:previous-or-goto
+ :n "C-S-l"     #'+tabs:next-or-goto
+ :gn "M-h"       #'evil-window-left
+ :gn "M-l"       #'evil-window-right
+ :gn "M-j"       #'evil-window-down
+ :gn "M-k"       #'evil-window-up
  "C-<left>"  #'evil-window-increase-width
  "C-<right>" #'evil-window-decrease-width
  "C-<up>"    #'evil-window-increase-height
@@ -561,6 +564,8 @@
 
 
  ;; Text Editing
+ :i "C-S-w" #'kill-word
+ :i "M-d" #'evil-multiedit-match-symbol-and-next
  "M-z" #'undo
  "M-Z" #'redo
  "M-c" #'evil-yank

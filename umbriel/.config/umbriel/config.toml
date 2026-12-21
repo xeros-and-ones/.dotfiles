@@ -1,14 +1,6 @@
-# Umbriel starting configuration
-#
-# Copy this file to ~/.config/umbriel/config.toml. Most changes apply when the
-# file is saved. Check edits with `umbriel config validate`.
-#
-# Complete reference: https://docs.noctalia.dev/umbriel/
-#
-# Commented settings below are examples, not built-in defaults.
-
 # ==============================================================================
 # Includes
+# ==============================================================================
 
 # Optional split configuration
 # https://docs.noctalia.dev/umbriel/configuration/#include
@@ -20,12 +12,14 @@ files = []
 
 # ==============================================================================
 # General
+# ==============================================================================
 # Optional session examples. XWayland support is enabled by default.
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
 autostart = ["noctalia"]
-# xwayland = false
+xwayland = true
+show_cheatsheet = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 # xwayland_native_resolution = true
 # Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
@@ -35,14 +29,29 @@ autostart = ["noctalia"]
 # xwayland_primary_output = "DP-1"
 # NVIDIA outputs without explicit synchronization wait for GPU rendering by default.
 # Disable this workaround if it causes stuttering or frame drops.
-# nvidia_sync_workaround = false
+nvidia_sync_workaround = false
 # Modal dialogs hang on their parent window and follow it. Turn this off to keep them ordinary windows.
 # attach_modal_dialogs = false
 # Allow application activation requests to focus windows even without a trusted activation token.
 # focus_on_activate = true
 
 # ==============================================================================
+# Environment Variables
+# ==============================================================================
+[environment]
+TERM = "xterm-kitty"
+EDITOR = "emacsclient -c -a ''"
+VISUAL = "emacsclient -c -a ''"
+QT_QPA_PLATFORM = "wayland;xcb"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+HYPRCURSOR_THEME = "Bibata-Modern-Classic"
+HYPRCURSOR_SIZE = "24"
+XCURSOR_THEME = "Bibata-Modern-Classic"
+XCURSOR_SIZE = "24"
+# ==============================================================================
 # Lid events
+# ==============================================================================
 # Remove the laptop panel from the desktop while the lid is closed, then
 # restore it when the lid opens. Replace eDP-1 with the name from
 # `umbriel outputs`.
@@ -54,6 +63,7 @@ lid_open = "umbriel msg output-enable eDP-1"
 
 # ==============================================================================
 # Screencast
+# ==============================================================================
 # By default, the first target-changing action during an active share asks for
 # confirmation. Disable that protection only if immediate keybind changes are
 # preferred.
@@ -64,40 +74,41 @@ lid_open = "umbriel msg output-enable eDP-1"
 
 # ==============================================================================
 # Outputs
+# ==============================================================================
 [output."BNQ BenQ GW2780 R4N0461001Q"]
 mode = "1920x1080@60"
-position = [0,0]
-# vrr = "fullscreen"
+position = [0, 0]
+workspaces = ["1", "2", "3", "4", "5", "6"]
 
 [output.eDP-1]
 mode = "1366x768@60"
-position = [1920,0]
+position = [1920, 0]
 enabled = false
+workspaces = ["7", "8", "9"]
 
 # ==============================================================================
 # Appearance
+# ==============================================================================
 # Blur uses a smaller radius than the built-in default.
 # https://docs.noctalia.dev/umbriel/appearance/
 #
 [appearance.blur]
 enabled = true
 client_requests = true
-optimized = true
 passes = 2
 radius = 5
-noise = 0.02
-brightness = 0.9
-contrast = 0.9
-saturation = 1.1
 
 # Optional title bar with modifier-free dragging and floating frame resizing.
 [appearance.title_bar]
 mode = "off" # "on" "negotiated" "forced" "off"
 height = 20
-# font = "sans 10"
-title_align = "center" # "left", "center" (on the whole bar, clear of the buttons), or "right".
-button_position = "left" # or "left"
-buttons = ["minimize", "maximize", "close"] # From the title outward; leave one out to hide it.
+title_align = "center"
+button_position = "left"
+buttons = [
+  "minimize",
+  "maximize",
+  "close",
+] # From the title outward; leave one out to hide it.
 # button_size = -1 # Diameter or side in logical pixels, 1 up to height; -1 derives it from height.
 # button_gap = 8 # Space between neighbouring buttons.
 # button_padding = -1 # Space between the button row and the bar edge: -1 matches the space above and below.
@@ -124,6 +135,7 @@ buttons = ["minimize", "maximize", "close"] # From the title outward; leave one 
 
 # ==============================================================================
 # Effects
+# ==============================================================================
 # Every effect is off until a preset is selected; border and window effects
 # scale with overview zoom. Include a bundled preset (adjust /usr for the
 # package prefix), then select it by name.
@@ -162,8 +174,7 @@ buttons = ["minimize", "maximize", "close"] # From the title outward; leave one 
 
 # ==============================================================================
 # Input
-# Enable NumLock for the first physical keyboard; later devices inherit current locks.
-# https://docs.noctalia.dev/umbriel/input/
+# ==============================================================================
 #
 # [input]
 # x11_input_allow = false # true lets any X11 app control the desktop without a prompt
@@ -172,29 +183,29 @@ buttons = ["minimize", "maximize", "close"] # From the title outward; leave one 
 [input.keyboard]
 numlock_toggle = true
 
-# Focus can follow the pointer across tiled, floating, and pinned windows.
-#
+[input.mouse]
+natural_scroll = false
+left_handed = false
+accel_profile = "flat"
+sensitivity = 0.0
+
 # [input.focus]
 # follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses after layout and workspace changes.
 # hover_raises = false # Hover focuses only; clicks and keybinds raise.
 # hover_raise_delay_ms = 500 # Focus immediately, raise after staying over a window for 500 ms.
 # refocus_raises = false # Refocused windows (workspace/output switches, unfocusing layers, etc) only focus and do not raise the window.
 
-# Confine touch input to one display.
-#
 # [input.touch]
 # enabled = true
 # map_to_output = "eDP-1"
 
-# Touchpad swipes per finger count and direction: "workspaces", "overview",
-# "overview_spread", or "none". https://docs.noctalia.dev/umbriel/input/#touchpad-gestures
-#
 # [input.touchpad.gestures.four_finger]
 # up = "overview"
 # down = "overview_spread"
 
 # ==============================================================================
 # Global shortcut overrides use exact application and shortcut IDs.
+# ==============================================================================
 # An empty value disables a shortcut; new IDs still require physical approval.
 #
 # [global_shortcuts."org.example.App"]
@@ -203,6 +214,7 @@ numlock_toggle = true
 
 # ==============================================================================
 # Keybinds
+# ==============================================================================
 # Defining this table replaces the built-in bind set, so every active bind that
 # should remain available is listed here.
 # Syntax: https://docs.noctalia.dev/umbriel/keybinds/
@@ -210,8 +222,8 @@ numlock_toggle = true
 [keybinds]
 
 # Applications and session
-"Mod+T" = { action = "spawn kitty", repeat = false }
-"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+X" = { action = "spawn kitty", repeat = false }
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "spawn noctalia msg session lock"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
@@ -219,6 +231,7 @@ numlock_toggle = true
 "Mod+Shift+B" = { action = "spawn helium-browser --profile-directory='Profile 3'", repeat = false }
 "Mod+E" = { action = "spawn dolphin", repeat = false }
 "Mod+Shift+E" = { action = "spawn luciole", repeat = false }
+"Mod+T" = { action = "spawn qbittorrent", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -242,10 +255,10 @@ numlock_toggle = true
 "Mod+K" = "window-focus-up"
 "Mod+L" = "window-focus-right"
 "Mod+F1" = "window-focus-next"
-"Mod+Shift+Left" = "column-move-left"
-"Mod+Shift+Down" = "window-move-down"
-"Mod+Shift+Up" = "window-move-up"
-"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "column-move-right"
 
 # Window state and layout
 "Mod+Grave" = { action = "window-toggle-floating", repeat = false }
@@ -294,40 +307,41 @@ numlock_toggle = true
 # "Mod+Ctrl+Shift+H" = "workspace-return-home --all"
 # Swap the active workspace's windows with position 3, keeping their layout. Names stay in place.
 # "Mod+Ctrl+3" = "workspace-swap --index 3"
-"Mod+1" = "workspace-switch --index 1"
-"Mod+2" = "workspace-switch --index 2"
-"Mod+3" = "workspace-switch --index 3"
-"Mod+4" = "workspace-switch --index 4"
-"Mod+5" = "workspace-switch --index 5"
-"Mod+6" = "workspace-switch --index 6"
-"Mod+7" = "workspace-switch --index 7"
-"Mod+8" = "workspace-switch --index 8"
-"Mod+9" = "workspace-switch --index 9"
-"Mod+Shift+1" = "window-move-to-workspace --index 1"
-"Mod+Shift+2" = "window-move-to-workspace --index 2"
-"Mod+Shift+3" = "window-move-to-workspace --index 3"
-"Mod+Shift+4" = "window-move-to-workspace --index 4"
-"Mod+Shift+5" = "window-move-to-workspace --index 5"
-"Mod+Shift+6" = "window-move-to-workspace --index 6"
-"Mod+Shift+7" = "window-move-to-workspace --index 7"
-"Mod+Shift+8" = "window-move-to-workspace --index 8"
-"Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
 # Scratchpad
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Space" = "scratchpad-toggle"
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Shift+Backspace" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Backspace" = "scratchpad-toggle"
+"Mod+Ctrl+Backspace" = { action = "window-restore-from-scratchpad", repeat = false }
 "Mod+Tab" = "scratchpad-focus-next"
 
 # ==============================================================================
 # Layout
+# ==============================================================================
 # New scrolling-layout windows start at half the output width. Without this
 # setting, each application chooses its starting width. Stacked columns retain
 # their most recently focused row when focus leaves and later returns.
 # https://docs.noctalia.dev/umbriel/layout/
 [layout]
-mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
-extent_presets = [0.333, 0.5, 0.667]
-client_maximize = "column" # "edges"
+mode = "scrolling"                 # "scrolling", "dwindle", "master", or "stacking".
+extent_presets = [0.5, 0.667, 1.0]
+client_maximize = "edges"          # "edges", "column"
 
 [layout.stacking]
 drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
@@ -361,6 +375,7 @@ default_extent_fraction = 0.5
 
 # ==============================================================================
 # Window rules
+# ==============================================================================
 # Rules combine in order, with later values overriding earlier ones.
 # https://docs.noctalia.dev/umbriel/window-rules/
 
@@ -417,9 +432,8 @@ default_focused = false
 default_pinned = true
 
 [[window_rule]]
-match.title = "negative:qBittorrent v.*"
-default_floating = true
-default_floating_size_px = { width = 940, height = 640 }
+match.title = "^qBittorrent v.*"
+default_workspace = "Torrent"
 # Keep game menus inside their window; a focus or workspace keybind releases the pointer.
 # [[window_rule]]
 # match.app_id = "^steam_app_.*$"
@@ -516,7 +530,16 @@ title_bar = "on"
 # shadow = false
 
 # ==============================================================================
+# Workspace rules
+# ==============================================================================
+[[workspace]]
+name = "Torrent"
+home_output = "HDMI-A-1"
+persistent = false
+
+# ==============================================================================
 # Layer rules
+# ==============================================================================
 # https://docs.noctalia.dev/umbriel/layer-rules/
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
@@ -533,6 +556,7 @@ blur_optimized = false
 
 # ==============================================================================
 # Overview
+# ==============================================================================
 # Built-in overview and animation values are used. The top-left hot corner opens
 # the overview after a short delay.
 # Overview: https://docs.noctalia.dev/umbriel/workspaces-overview/

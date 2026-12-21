@@ -7,8 +7,9 @@ always_show_tab_bar = false
 background_opacity = 0.7
 chooser_show_hidden = true
 chooser_show_preview = true
+chooser_start_folder = "last"
 created_column_width = 156
-grid_icon_size = 192
+grid_icon_size = 160
 group_column_width = 128
 items_column_width = 96
 list_icon_size = 16
@@ -20,13 +21,13 @@ owner_column_width = 128
 permissions_column_width = 112
 preview_width = 268
 remember_folder_views = true
+selection_gutters = false
 show_hidden = true
-show_modified_caption = true
 show_preview = false
 show_sidebar = true
-show_size_caption = true
 sidebar_width = 160
 size_column_width = 87
+thumbnail_policy = "all"
 toolbar_order = [
     "sidebar",
     "back",
