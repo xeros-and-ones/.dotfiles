@@ -3,7 +3,7 @@
 
 (doom! :completion
        ;;company                             ; the ultimate code completion backend
-       (corfu +orderless +icons +dabbrev)             ; complete with cap(f), cape and a flying feather!
+       (corfu +orderless +icons +dabbrev)    ; complete with cap(f), cape and a flying feather!
        ;;helm                                ; the *other* search engine for love and life
        ;;ido                                 ; the other *other* search engine...
        ;;ivy                                 ; a search engine for love and life
@@ -24,7 +24,7 @@
        ;;neotree                             ; a project drawer, like NERDTree for vim
        ophints                               ; highlight the region an operation acts on
        (popup +defaults +all)                ; tame sudden yet inevitable temporary windows
-       (smooth-scroll +interpolate)          ; So smooth you won't believe it's not butter
+       (smooth-scroll)                       ; So smooth you won't believe it's not butter
        tabs                                  ; a tab bar for Emacs
        (treemacs +lsp)                       ; a project drawer, like neotree but cooler
        ;;unicode                             ; extended unicode support for various languages
@@ -66,7 +66,7 @@
        (ghostel +everywhere)                 ; the best terminal emulation in Emacs
 
        :checkers
-       (syntax +icons)              ; tasing you for every semicolon you forget
+       (syntax +icons)                       ; tasing you for every semicolon you forget
        ;;(spell +flyspell)                   ; tasing you for misspelling mispelling
        ;;grammar                             ; tasing grammar mistake every you make
 
