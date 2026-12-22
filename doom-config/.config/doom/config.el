@@ -28,6 +28,9 @@
 (remove-hook 'text-mode-hook #'auto-fill-mode)
 
 (add-hook! 'better-jumper-post-jump-hook #'recenter)
+
+(use-package! vim-file-locals
+  :hook (after-init . vim-file-locals-mode))
 ;;---------------------------------------------------------------
 ;; MAGIT CONFIG
 ;;---------------------------------------------------------------
@@ -597,7 +600,7 @@
 
       ;; Toggle
       (:prefix "t"
-               "C" #'rainbow-mode
+               "C" #'colorful-mode
                "T" #'toggle-transparency
                "I" #'lsp-inlay-hints-mode
                "u" #'+unicode-preview-mode)

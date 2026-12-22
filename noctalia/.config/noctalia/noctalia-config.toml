@@ -446,8 +446,8 @@ umbriel_audio_provider_enabled = true
 gpu_poll_seconds = 2
 
 [theme]
-builtin = "Noctalia"
-community_palette = "Kanagawa Paper"
+builtin = "Kanagawa"
+community_palette = "Kanagawa Dragon"
 custom_palette = "Seoul256%20Hard"
 mode = "dark"
 pure_black_dark = false
@@ -461,30 +461,25 @@ wallpaper_scheme = "faithful"
 
 [wallpaper]
 directory = "/home/xero/Pictures/Walls/Catppuccin"
+favorite = []
 transition = [ "disc", "fade", "pixel" ]
 
     [wallpaper.automation]
     enabled = true
-    interval_seconds = 600
+    interval_seconds = 300
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/xero/Pictures/Walls/Catppuccin/lightbulbs.jpg"
+    path = "/home/xero/Pictures/Walls/Catppuccin/one-legged-herdazian.jpg"
 
     [wallpaper.last]
-    path = "/home/xero/Pictures/Walls/Catppuccin/lightbulbs.jpg"
+    path = "/home/xero/Pictures/Walls/Catppuccin/one-legged-herdazian.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/xero/Pictures/Walls/Catppuccin/lightbulbs.jpg"
+    path = "/home/xero/Pictures/Walls/Catppuccin/one-legged-herdazian.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/xero/Pictures/Wallpapers/1gmk63r4amg31.png"
-
-    [[wallpaper.favorite]]
-    path = "/home/xero/Pictures/Walls/Catppuccin/horizon.jpg"
-
-    [[wallpaper.favorite]]
-    path = "/home/xero/Pictures/Walls/Catppuccin/cabin-4.png"
+    path = "/home/xero/Pictures/Walls/Catppuccin/pixel-galaxy.png"
 
 [widget.active_window]
 max_length = 400
@@ -515,9 +510,10 @@ show_glyph = false
 
 [widget.media]
 art_size = 20
+hide_when_idle = true
 hide_when_no_media = true
 max_length = 170
-rotate_album_art = true
+rotate_album_art = false
 title_scroll = "on_hover"
 
 [widget.network]
@@ -542,7 +538,7 @@ stat = "ram_used"
 type = "sysmon"
 
 [widget.taskbar]
-active_indicator_color = "error"
+active_indicator_color = "tertiary"
 hide_empty_workspaces = true
 inactive_opacity = 0.7000000000000001
 
