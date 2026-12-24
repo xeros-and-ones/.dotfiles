@@ -17,23 +17,23 @@ TORRENT = "qbittorrent"
 -- binding to the digit characters fails. Bind by physical keycode instead.
 -- Digit d -> evdev keycode: 1..9 => 10..18, 0 => 19
 local function digitCode(d)
-	return "code:" .. (d == 0 and 19 or (9 + d))
+    return "code:" .. (d == 0 and 19 or (9 + d))
 end
 ---@param bind_table table<HL.LayoutNamespace, HL.Dispatcher>
 ---@return fun()
 local function layout_bind(bind_table)
-	return function()
-		local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
-		if not workspace then
-			return
-		end
+    return function()
+        local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
+        if not workspace then
+            return
+        end
 
-		local layout = workspace.tiled_layout
+        local layout = workspace.tiled_layout
 
-		if bind_table[layout] then
-			hl.dispatch(bind_table[layout])
-		end
-	end
+        if bind_table[layout] then
+            hl.dispatch(bind_table[layout])
+        end
+    end
 end
 ---------------------------
 ---- WINDOW MANAGEMENT ----
@@ -45,11 +45,11 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + S", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(
-	mainMod .. " + grave",
-	layout_bind({
-		dwindle = hl.dsp.layout("togglesplit"),
-		scrolling = hl.dsp.layout("fit_into_view"),
-	})
+    mainMod .. " + grave",
+    layout_bind({
+        dwindle = hl.dsp.layout("togglesplit"),
+        scrolling = hl.dsp.layout("fit_into_view"),
+    })
 )
 
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo())
@@ -58,61 +58,61 @@ hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
 hl.bind(
-	mainMod .. " + K",
-	layout_bind({
-		dwindle = hl.dsp.focus({ direction = "up" }),
-		scrolling = hl.dsp.layout("colresize +conf"),
-	})
+    mainMod .. " + K",
+    layout_bind({
+        dwindle = hl.dsp.focus({ direction = "up" }),
+        scrolling = hl.dsp.layout("colresize +conf"),
+    })
 )
 hl.bind(
-	mainMod .. " + J",
-	layout_bind({
-		dwindle = hl.dsp.focus({ direction = "down" }),
-		scrolling = hl.dsp.layout("colresize -conf"),
-	})
+    mainMod .. " + J",
+    layout_bind({
+        dwindle = hl.dsp.focus({ direction = "down" }),
+        scrolling = hl.dsp.layout("colresize -conf"),
+    })
 )
 hl.bind("ALT + Tab", hl.dsp.exec_cmd(noctCall .. "window-switcher hold"))
 hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd(noctCall .. "window-switcher hold reverse"))
 hl.bind(mainMod .. " + Tab", function()
-	local window = hl.get_active_window()
-	if not window then
-		return
-	end
+    local window = hl.get_active_window()
+    if not window then
+        return
+    end
 
-	hl.dispatch(hl.dsp.window.cycle_next({
-		floating = not window.floating,
-		tiled = window.floating,
-	}))
+    hl.dispatch(hl.dsp.window.cycle_next({
+        floating = not window.floating,
+        tiled = window.floating,
+    }))
 end, { description = "Switch focus between tiled and floating windows" })
 
 -- Move active window around workspaces & monitors
 hl.bind(
-	mainMod .. " + SHIFT + J",
-	layout_bind({
-		dwindle = hl.dsp.window.move({ direction = "d" }),
-		scrolling = hl.dsp.layout("consume"),
-	})
+    mainMod .. " + SHIFT + J",
+    layout_bind({
+        dwindle = hl.dsp.window.move({ direction = "d" }),
+        scrolling = hl.dsp.layout("consume"),
+    })
 )
 hl.bind(
-	mainMod .. " + SHIFT + K",
-	layout_bind({
-		dwindle = hl.dsp.window.move({ direction = "u" }),
-		scrolling = hl.dsp.layout("promote"),
-	})
+    mainMod .. " + SHIFT + K",
+    layout_bind({
+        dwindle = hl.dsp.window.move({ direction = "u" }),
+        scrolling = hl.dsp.layout("promote"),
+    })
 )
 hl.bind(
-	mainMod .. " + SHIFT + L",
-	layout_bind({
-		dwindle = hl.dsp.window.move({ direction = "r" }),
-		scrolling = hl.dsp.layout("swapcol r"),
-	})
+    mainMod .. " + SHIFT + L",
+    layout_bind({
+        dwindle = hl.dsp.window.move({ direction = "r" }),
+        scrolling = hl.dsp.layout("swapcol r"),
+    })
 )
 hl.bind(
-	mainMod .. " + SHIFT + H",
-	layout_bind({
-		dwindle = hl.dsp.window.move({ direction = "l" }),
-		scrolling = hl.dsp.layout("swapcol l"),
-	})
+    mainMod .. " + SHIFT + H",
+    layout_bind({
+        dwindle = hl.dsp.window.move({ direction = "l" }),
+        scrolling = hl.dsp.layout("swapcol l"),
+    })
 )
 hl.bind(mainMod .. " + SHIFT + mouse_up", hl.dsp.window.move({ monitor = "-1" }))
 hl.bind(mainMod .. " + SHIFT + mouse_down", hl.dsp.window.move({ monitor = "+1" }))
@@ -123,22 +123,22 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize())
 
 -- Zoom
 local function zoomfunction(value)
-	local zoomvalue = hl.get_config("cursor:zoom_factor")
-	if (zoomvalue + value) > 3.0 then
-		hl.config({ cursor = { zoom_factor = 3.0 } })
-	elseif (zoomvalue + value) < 1.0 then
-		hl.config({ cursor = { zoom_factor = 1.0 } })
-	else
-		hl.config({ cursor = { zoom_factor = zoomvalue + value } })
-	end
+    local zoomvalue = hl.get_config("cursor:zoom_factor")
+    if (zoomvalue + value) > 3.0 then
+        hl.config({ cursor = { zoom_factor = 3.0 } })
+    elseif (zoomvalue + value) < 1.0 then
+        hl.config({ cursor = { zoom_factor = 1.0 } })
+    else
+        hl.config({ cursor = { zoom_factor = zoomvalue + value } })
+    end
 end
 
 --# Zoom with keypad
 hl.bind(mainMod .. " + code:82", function()
-	zoomfunction(-0.5)
+    zoomfunction(-0.5)
 end, { repeating = true })
 hl.bind(mainMod .. " + code:86", function()
-	zoomfunction(0.5)
+    zoomfunction(0.5)
 end, { repeating = true })
 
 ------------------
@@ -208,9 +208,9 @@ hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-cen
 -- Focus on workspace number
 -- Absolute
 for i = 1, 10 do
-	local key = i % 10
-	hl.bind(mainMod .. "+" .. digitCode(key), hl.dsp.focus({ workspace = i }))
-	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    local key = i % 10
+    hl.bind(mainMod .. "+" .. digitCode(key), hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Move to adjacent workspaces and next empty on a given monitor
