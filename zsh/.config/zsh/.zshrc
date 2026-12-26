@@ -248,8 +248,8 @@ source $ZPLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
 #
 #
 ###############################################################
-eval "$(oh-my-posh init zsh --config $ZDOTDIR/xero.omp.json)"
-# eval "$(starship init zsh)"
+# eval "$(oh-my-posh init zsh --config $ZDOTDIR/xero.omp.json)"
+eval "$(starship init zsh)"
 eval "$(direnv hook zsh)"
 eval "$(zoxide init zsh --cmd cd)"
 
