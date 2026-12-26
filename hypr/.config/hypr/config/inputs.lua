@@ -5,7 +5,7 @@ hl.config({
         kb_layout = "us,ara",
         kb_variant = "",
         kb_model = "",
-        kb_options = "grp:ralt_rshift_toggle",
+        kb_options = "caps:escape,grp:ralt_rshift_toggle",
         kb_rules = "",
         numlock_by_default = true,
 

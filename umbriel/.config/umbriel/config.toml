@@ -1,14 +1,11 @@
 # ==============================================================================
 # Includes
 # ==============================================================================
-
-# Optional split configuration
-# https://docs.noctalia.dev/umbriel/configuration/#include
 [include]
 files = []
 
 [include.optional]
-files = []
+files = ["noctalia.toml"]
 
 # ==============================================================================
 # General
@@ -29,7 +26,7 @@ show_cheatsheet = false
 # xwayland_primary_output = "DP-1"
 # NVIDIA outputs without explicit synchronization wait for GPU rendering by default.
 # Disable this workaround if it causes stuttering or frame drops.
-nvidia_sync_workaround = false
+# nvidia_sync_workaround = false
 # Modal dialogs hang on their parent window and follow it. Turn this off to keep them ordinary windows.
 # attach_modal_dialogs = false
 # Allow application activation requests to focus windows even without a trusted activation token.
@@ -78,13 +75,13 @@ lid_open = "umbriel msg output-enable eDP-1"
 [output."BNQ BenQ GW2780 R4N0461001Q"]
 mode = "1920x1080@60"
 position = [0, 0]
-workspaces = ["1", "2", "3", "4", "5", "6"]
+workspaces = ["1", "2", "3", "4", "5"]
 
 [output.eDP-1]
 mode = "1366x768@60"
 position = [1920, 0]
 enabled = false
-workspaces = ["7", "8", "9"]
+min_workspaces = 3
 
 # ==============================================================================
 # Appearance
@@ -95,6 +92,9 @@ workspaces = ["7", "8", "9"]
 [appearance.blur]
 enabled = true
 client_requests = true
+optimized = true
+passes = 2
+radius = 5
 
 # Optional title bar with modifier-free dragging and floating frame resizing.
 [appearance.title_bar]
@@ -139,28 +139,7 @@ buttons = [
 # package prefix), then select it by name.
 # https://docs.noctalia.dev/umbriel/effects/
 #
-# [include]
-# files = ["/usr/share/umbriel/effects/border/pulse/effect.toml"]
-# For a cursor tail, include /usr/share/umbriel/effects/cursor/trail/effect.toml
-# and set cursor = "trail" in [effects].
-# For audio-reactive borders, include /usr/share/umbriel/effects/border/audio/effect.toml
-# and set border = "audio" in [effects].
-# Enable Noctalia's Umbriel audio provider in its shell settings, or supply an
-# external effect-audio v2 producer with 64 spectrum bands. Umbriel does not capture audio.
-# Pools accept matching presets defined/included separately. This one-member
-# example uses the bundled pulse preset; add other border names to choose.
-#
-# [effects.pool.borders]
-# kind = "border"
-# choose = ["pulse"]
-# selection = "unused_first" # or round_robin, random
-# Select with border = "borders" in your [effects] table.
-# Add to your existing [keybinds] table:
-# "Mod+Shift+E" = "effect-border-cycle borders"
-# "Mod+Ctrl+E" = "effect-border-toggle"
-# "Mod+Alt+E" = "effect-border-reset"
-#
-# [effects]
+[effects]
 # border = "pulse"
 # Draw the border on every decorated, non-urgent, non-fullscreen window, not
 # just the focused one (overview cards included).
@@ -179,7 +158,12 @@ buttons = [
 # tiled_edge_resize = false # true resizes tiled windows by dragging their edges
 #
 [input.keyboard]
+layout = "us,ara"
+options = "caps:escape"
+repeat_rate = 25
+repeat_delay = 600
 numlock_toggle = true
+track_layout = "global"
 
 [input.mouse]
 natural_scroll = false
@@ -187,15 +171,16 @@ left_handed = false
 accel_profile = "flat"
 sensitivity = 0.0
 
-# [input.focus]
-# follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses after layout and workspace changes.
-# hover_raises = false # Hover focuses only; clicks and keybinds raise.
-# hover_raise_delay_ms = 500 # Focus immediately, raise after staying over a window for 500 ms.
-# refocus_raises = false # Refocused windows (workspace/output switches, unfocusing layers, etc) only focus and do not raise the window.
+[input.focus]
+follows_mouse = "off"
+hover_raises = true
+# hover_raise_delay_ms = 500
+# refocus_raises = false
 
-# [input.touch]
-# enabled = true
-# map_to_output = "eDP-1"
+[input.touchpad]
+tap = true
+natural_scroll = false
+left_handed = false
 
 # [input.touchpad.gestures.four_finger]
 # up = "overview"
@@ -213,13 +198,9 @@ sensitivity = 0.0
 # ==============================================================================
 # Keybinds
 # ==============================================================================
-# Defining this table replaces the built-in bind set, so every active bind that
-# should remain available is listed here.
-# Syntax: https://docs.noctalia.dev/umbriel/keybinds/
-# Actions: https://docs.noctalia.dev/umbriel/actions/
 [keybinds]
-
-"Mod+F12" = "spawn umbriel msg output-toggle eDP-1"
+"Alt+Shift+K" = "keyboard-layout-next"
+"Mod+F12" = "output-toggle eDP-1"
 
 # Applications and session
 "Mod+X" = { action = "spawn kitty", repeat = false }
@@ -233,6 +214,8 @@ sensitivity = 0.0
 "Mod+Shift+E" = { action = "spawn luciole", repeat = false }
 "Mod+T" = { action = "spawn qbittorrent", repeat = false }
 "Mod+C" = { action = "spawn emacsclient -c -a ''", repeat = false }
+
+"Mod+Comma" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -262,8 +245,8 @@ sensitivity = 0.0
 "Mod+Shift+L" = "column-move-right"
 
 # Window state and layout
-"Mod+Grave" = { action = "window-toggle-floating", repeat = false }
-"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+S" = { action = "window-toggle-floating", repeat = false }
+"Mod+Tab" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
@@ -275,10 +258,6 @@ sensitivity = 0.0
 "Mod+Equal" = "window-modify-primary-extent +0.02"
 "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
 "Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
-"Mod+Comma" = "window-consume-left"
-"Mod+Period" = "window-consume-right"
-"Mod+Ctrl+Comma" = "window-consume-from-left"
-"Mod+Ctrl+Period" = "window-consume-from-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
 "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
@@ -308,15 +287,15 @@ sensitivity = 0.0
 # "Mod+Ctrl+Shift+H" = "workspace-return-home --all"
 # Swap the active workspace's windows with position 3, keeping their layout. Names stay in place.
 # "Mod+Ctrl+3" = "workspace-swap --index 3"
-"Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+4" = "workspace-switch 4"
-"Mod+5" = "workspace-switch 5"
-"Mod+6" = "workspace-switch 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
 "Mod+Shift+1" = "window-move-to-workspace 1"
 "Mod+Shift+2" = "window-move-to-workspace 2"
 "Mod+Shift+3" = "window-move-to-workspace 3"
@@ -330,22 +309,18 @@ sensitivity = 0.0
 "Mod+Shift+Backspace" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Backspace" = "scratchpad-toggle"
 "Mod+Ctrl+Backspace" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Tab" = "scratchpad-focus-next"
+"Mod+Grave" = "scratchpad-focus-next"
 
 # ==============================================================================
 # Layout
 # ==============================================================================
-# New scrolling-layout windows start at half the output width. Without this
-# setting, each application chooses its starting width. Stacked columns retain
-# their most recently focused row when focus leaves and later returns.
-# https://docs.noctalia.dev/umbriel/layout/
 [layout]
-mode = "dwindle"                   # "scrolling", "dwindle", "master", or "stacking".
-extent_presets = [0.5, 0.667, 1.0]
-client_maximize = "column"         # "edges", "column"
+mode = "dwindle"                  # "scrolling", "dwindle", "master", or "stacking".
+extent_presets = [0.5, 0.75, 1.0]
+client_maximize = "column"        # "edges", "column"
 
 [layout.stacking]
-drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
+drop_zones = true # Disable edge and corner drop zones when dragging in the stacking layout.
 [layout.stacking.drop_zone_actions]
 top = "maximize"
 
@@ -377,30 +352,11 @@ default_extent_fraction = 0.5
 # ==============================================================================
 # Window rules
 # ==============================================================================
-# Rules combine in order, with later values overriding earlier ones.
-# https://docs.noctalia.dev/umbriel/window-rules/
-
-# Keep the selected border effect on an audio player even without focus.
-# [[window_rule]]
-# match.app_id = "^io[.]github[.]nokse22[.]high-tide$"
-# border_effect_unfocused = true
-
-# [effects.preset.glass]
-# kind = "backdrop"
-# shader = "glass.glsl"
-# [[window_rule]]
-# backdrop_effect = "glass" # "off" restores the configured native blur.
-
 # Blur windows over the cached wallpaper blur. Set blur_optimized = false to
 # include overlapping windows behind them, at a GPU cost on every frame that
 # moves anything behind them.
 [[window_rule]]
 blur = true
-
-# Ignore client blur requests for one application and its popups.
-# [[window_rule]]
-# match.app_id = "^org[.]gnome[.]Nautilus$"
-# blur_client_requests = false
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
@@ -421,10 +377,8 @@ default_floating_size_px = { width = 940, height = 640 }
 match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_maximize = false
+default_floating_size_px = { width = 800, height = 600 }
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
-# Uncomment both to keep focus on your current window when Picture-in-Picture opens or requests activation.
-# default_focused = false
-# focus_on_activate = false
 
 [[window_rule]]
 match.title = "^notificationtoasts_.+_desktop"
@@ -435,100 +389,14 @@ default_pinned = true
 [[window_rule]]
 match.title = "^qBittorrent v.*"
 default_workspace = "Torrent"
-# Keep game menus inside their window; a focus or workspace keybind releases the pointer.
-# [[window_rule]]
-# match.app_id = "^steam_app_.*$"
-# confine_pointer = true
 
-# Scroll more slowly on the touchpad in one application.
-# [[window_rule]]
-# match.app_id = "^chromium$"
-# touchpad_scroll_factor = 0.5
-
-# Show title bars only when the window's workspace uses the stacking layout.
-# Keep [appearance.title_bar] mode = "off" for other layouts.
 [[window_rule]]
 match.layout = "stacking"
 title_bar = "on"
 
-# Keep compositor shortcuts available while a virtual machine window is focused.
-# [[window_rule]]
-# match.app_id = "^virt-manager$"
-# allow_shortcuts_inhibit = false
-
-# Keep an application drawing while it is hidden on another workspace, for programs whose other work stalls without it.
-# [[window_rule]]
-# match.app_id = "^obs$"
-# background_render = true
-
-# Keep matching windows visible locally but absent from screenshots and recordings.
-# https://docs.noctalia.dev/umbriel/window-rules-behavior/#hide-a-window-from-screenshots
-# [[window_rule]]
-# match.app_id = "^private-app$"
-# block_capture = true
-
-# Manage one application's modal dialogs and fixed-size Xwayland tools independently.
-# [[window_rule]]
-# match.app_id = "^gimp"
-# match.is_dialog = true
-# attach_to_parent = false
-
-# Size a window differently on each monitor. match.output accepts a connector
-# name ("HDMI-A-1") or a monitor descriptor as `umbriel outputs` prints it.
-# [[window_rule]]
-# match.app_id = "^obsidian$"
-# match.output = "AU Optronics"
-# default_scrolling_extent = 1
-
-# Named scratchpads can launch an application when toggled while empty.
-# [[scratchpad]]
-# name = "music"
-# spawn_when_empty = "spotify"
-# Hide the scratchpad when its last window closes, so the next toggle relaunches.
-# hide_when_empty = true
-# Preserve each window's current size proportions when moving between monitors.
-# proportional_size = true
-# A shown scratchpad hides when you click or focus a window behind it. Turn this off to keep it up instead.
-# modal = false
-# A shown scratchpad hides when you switch workspace. Turn this on to keep it up across workspaces.
-# sticky = true
-# Applications launched while the scratchpad is shown join it. Turn this off to open them on the workspace under it.
-# capture_launches = false
-# Tile the scratchpad's windows instead of floating them; takes the [[workspace]] layout keys.
-# layout.mode = "dwindle"
-
-# [[window_rule]]
-# match.app_id = "^spotify$"
-# default_scratchpad = "music"
-
-# Keep Firefox's fullscreen video inside its tile or floating window.
-# [[window_rule]]
-# match.app_id = "^firefox$"
-# windowed_fullscreen = true
-
-# Give scratchpad windows their own border colors.
-# [[window_rule]]
-# match.is_scratchpad = true
-# border_color_focused = "#E5C07BFF"
-# border_color_unfocused = "#5C4A2AFF"
-
-# Hide enabled title bars only while a window is maximized to edges.
-# [[window_rule]]
-# match.is_maximized_to_edges = true
-# title_bar = "off"
-
-# Frame the window being screencast; viewers never see the frame.
-# [[window_rule]]
-# match.is_cast_target = true
-# border_color_focused = "#40C057FF"
-# border_color_unfocused = "#40C057FF"
-
-# Leave an application that draws its own corners and shadow undecorated.
-# [[window_rule]]
-# match.app_id = "^org[.]gnome[.]TextEditor$"
-# border_width = 0
-# corner_radius = 0
-# shadow = false
+[[window_rule]]
+match.is_maximized_to_edges = true
+title_bar = "off"
 
 # ==============================================================================
 # Workspace rules
@@ -543,7 +411,16 @@ name = "1"
 layout.mode = "scrolling"
 
 [[workspace]]
-name = "6"
+name = "2"
+
+[[workspace]]
+name = "3"
+
+[[workspace]]
+name = "4"
+
+[[workspace]]
+name = "5"
 layout.mode = "stacking"
 # ==============================================================================
 # Layer rules
