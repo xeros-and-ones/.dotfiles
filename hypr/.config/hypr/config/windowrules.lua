@@ -5,7 +5,9 @@ hl.window_rule({
     match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },
     float = true,
     keep_aspect_ratio = true,
-    size = { "max(monitor_w, monitor_h)*0.25", "min(monitor_w, monitor_h)*0.25" },
+    size = { "max(monitor_w, monitor_h)*0.30", "min(monitor_w, monitor_h)*0.30" },
+    move = { "monitor_w - window_w - 10", "monitor_h - window_h - 10" }, -- key addition
+    no_initial_focus = true,
     pin = true,
     opacity = "1.0 override",
 })
@@ -78,17 +80,7 @@ hl.window_rule({
 hl.window_rule({
     match = { class = "^(dev\\.)?(noctalia\\.Noctalia(\\.Settings)?)$" },
     float = true,
-    size = { "monitor_w*0.75", "monitor_h*0.75" },
-})
-
-hl.window_rule({
-    match = {
-        class = "^(org\\.kde\\.dolphin|dev.noctalia.luciole)$",
-        title =
-        "negative:^(Moving.*|Create New.*|Extract.*|Compress.*|Copying.*|Progress.*|Configure.*|Properties.*|Choose\\sApplication.*)$",
-    },
-    -- float = true,
-    -- size = { "max(monitor_w, monitor_h)*0.60", "min(monitor_w, monitor_h)*0.65" },
+    size = { "monitor_w*0.80", "monitor_h*0.80" },
 })
 
 hl.window_rule({
@@ -105,6 +97,7 @@ hl.window_rule({
         class = "^(org\\.qbittorrent\\.qBittorrent)$",
         title = "qBittorrent v.*",
     },
+    workspace = "Torrent"
 })
 
 hl.window_rule({
@@ -158,18 +151,6 @@ hl.window_rule({
     dim_around = true
 })
 
-
--- Opacity Overrides ---------------------------------------------------------------------------
-hl.window_rule({ match = { class = "^(firefox|zen)$" }, opacity = "1.0 override" })
-hl.window_rule({
-    match = { class = "^(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)$" },
-    opacity = "1.0 override",
-})
-hl.window_rule({
-    match = { class = "^(mpv|org.kde.haruna|.*plex.*|org\\.kde\\.gwenview|.*vlc.*)$" },
-    opacity = "1.0 override",
-})
-
 -- Float Utility Windows ----------------------------------------------------------------------------
 hl.window_rule({
     match = { class = "^(kvantummanager|qt[56]ct|nwg-look|org.keepassxc.KeePassXC)$" },
@@ -199,6 +180,14 @@ hl.window_rule({
     center = true,
     dim_around = true,
     focus_on_activate = true,
+})
+hl.window_rule({
+    match = { class = "^(dev.noctalia.luciole-chooser)$" },
+    float = true,
+    center = true,
+    dim_around = true,
+    focus_on_activate = true,
+    size = { 900, 750 }
 })
 hl.window_rule({
     match = { class = "^([Xx]dg-desktop-portal-gtk|hyprland-share-picker|.*dialog.*)$" },
@@ -255,16 +244,21 @@ hl.layer_rule({
     blur_popups = true,
 })
 
--- "Smart gaps" / "No gaps when only"
-hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+-- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+-- hl.window_rule({
+--     match = { float = false, workspace = "w[tv1]" },
+--     border_size = 0,
+--     rounding = 0
+-- })
 hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
-hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, border_size = 0 })
-hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, rounding = 0 })
-hl.window_rule({ match = { float = false, workspace = "f[1]" }, border_size = 0 })
-hl.window_rule({ match = { float = false, workspace = "f[1]" }, rounding = 0 })
+hl.window_rule({
+    match = { float = false, workspace = "f[1]" },
+    border_size = 0,
+    rounding = 0
+})
 
 hl.window_rule({
-    match = { workspace = "5" },
-    float = true,
-    center = true,
+    match = { class = "^()$", title = "^()$" },
+    no_blur = false,
+    no_initial_focus = true,
 })

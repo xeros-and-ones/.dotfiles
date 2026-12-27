@@ -26,8 +26,10 @@ hl.config({
         allow_small_split = true,
     },
     scrolling = {
-        -- fullscreen_on_one_column = true,
-        column_width = 0.6,
+        fullscreen_on_one_column = false,
+        column_width = 0.5,
+        wrap_focus = false,
+        wrap_swapcol = false
     },
     layers = {
         allow_new_top_layers_over_existing_fullscreen = true, -- Set to false to make newly mapped top layers render below existing covering fullscreen window

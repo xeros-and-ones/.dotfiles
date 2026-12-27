@@ -93,8 +93,6 @@ min_workspaces = 3
 enabled = true
 client_requests = true
 optimized = true
-passes = 2
-radius = 5
 
 # Optional title bar with modifier-free dragging and floating frame resizing.
 [appearance.title_bar]
@@ -204,9 +202,17 @@ left_handed = false
 
 # Applications and session
 "Mod+X" = { action = "spawn kitty", repeat = false }
+
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
-"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Period" = "spawn noctalia msg panel-toggle launcher /emo"
+"Mod+Z" = "spawn noctalia msg settings-toggle"
+"Mod+Return" = "spawn noctalia msg panel-toggle control-center"
 "Mod+Escape" = "spawn noctalia msg session lock"
+"Mod+Ctrl+Shift+Escape" = "spawn noctalia msg session lock-and-suspend"
+"Mod+Ctrl+Escape" = "spawn noctalia msg panel-toggle session"
+"Mod+Comma" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+
+"Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+B" = { action = "spawn helium-browser --profile-directory='Default'", repeat = false }
 "Mod+Shift+B" = { action = "spawn helium-browser --profile-directory='Profile 3'", repeat = false }
@@ -215,7 +221,6 @@ left_handed = false
 "Mod+T" = { action = "spawn qbittorrent", repeat = false }
 "Mod+C" = { action = "spawn emacsclient -c -a ''", repeat = false }
 
-"Mod+Comma" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -352,11 +357,12 @@ default_extent_fraction = 0.5
 # ==============================================================================
 # Window rules
 # ==============================================================================
-# Blur windows over the cached wallpaper blur. Set blur_optimized = false to
-# include overlapping windows behind them, at a GPU cost on every frame that
-# moves anything behind them.
 [[window_rule]]
 blur = true
+
+[[window_rule]]
+match.app_id = "^kitty"
+blur = false
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
@@ -377,14 +383,22 @@ default_floating_size_px = { width = 940, height = 640 }
 match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_maximize = false
-default_floating_size_px = { width = 800, height = 600 }
-default_position = { x = 20, y = 20, anchor = "bottom_right" }
+default_floating_size_px = { width = 604, height = 340 }
+default_position = { x = 10, y = 10, anchor = "bottom_right" }
+default_focused = false
 
 [[window_rule]]
 match.title = "^notificationtoasts_.+_desktop"
 default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
+
+[[window_rule]]
+match.app_id = "^(dev.noctalia.luciole-chooser)$"
+default_floating = true
+default_floating_size_px = { width = 900, height = 750 }
+default_position = { x = 0, y = 0, anchor = "center" }
+default_focused = true
 
 [[window_rule]]
 match.title = "^qBittorrent v.*"
@@ -425,85 +439,20 @@ layout.mode = "stacking"
 # ==============================================================================
 # Layer rules
 # ==============================================================================
-# https://docs.noctalia.dev/umbriel/layer-rules/
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
 blur = true
 blur_ignore_alpha = 0.4
 blur_popups = true
 
-# Panels, the dock, notifications and OSDs open over windows, so they blur the
-# live content behind them. The bar and desktop widgets sit on the wallpaper and
-# keep the cached wallpaper blur.
 [[layer_rule]]
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
 
 # ==============================================================================
-# Overview
+# Animations
 # ==============================================================================
-# Built-in overview and animation values are used. The top-left hot corner opens
-# the overview after a short delay.
-# Overview: https://docs.noctalia.dev/umbriel/workspaces-overview/
-# Spread: https://docs.noctalia.dev/umbriel/spread-overview/
-# Animation: https://docs.noctalia.dev/umbriel/animation/
-#
-# [overview]
-# titles = true # Window title along the bottom of each card.
-# close_buttons = true # Close button on each card.
-# right_button_pan = true # Drag with the right button to navigate, like the middle button.
-#
-# Optional window overview preferences. all_outputs = true gathers windows on
-# the invoking screen; false keeps each monitor's windows on their own screen.
-# [overview.spread]
-# all_workspaces = true
-# all_outputs = true
-# workspace_strip = true # Live workspace miniatures: click to switch, drop a card to move it.
-#
-[hot_corners.top_left]
+[animation]
 enabled = true
-delay_ms = 500
-action = "overview-open"
-
-# Window-rule opacity and blur fade on focus changes by default. Disable this
-# independently of border fades, or choose its own duration and curve.
-# [animation.windows_opacity]
-# enabled = true
-# curve = "spring:1,900"
-# duration_ms = 250 # For non-spring curves; a spring sets its own length.
-
-# A minimizing floating window fades out while it shrinks toward the bottom
-# center of its output; a restore plays the same timeline back.
-# [animation.windows_minimize]
-# enabled = true
-# curve = "spring:1,1200"
-# scale = 0.5 # 1.0 fades without shrinking.
-
-# Optional live workspace reveal (see docs/user/animation.md).
-# Add the bundled effects/animation/workspace_wipe/effect.toml to your includes.
-# [animation.workspaces]
-# style = "reveal"          # Default: "slide"
-# effect = "workspace_wipe"
-# duration_ms = 300
-# curve = "easeout"
-
-# Shade over a window while a modal dialog is attached to it.
-# [animation.dialogs]
-# dim = 0.3
-
-# Darken unfocused windows, and unselected cards in the workspace and spread overviews.
-# For translucent unfocused windows, use a window rule with match.is_focused = false and opacity instead.
-# [animation.dim_unfocused]
-# dim = 0.2
-
-# Darken the output below a launcher while it is visible:
-# [[layer_rule]]
-# match.namespace = "^vicinae$"
-# dim_behind = 0.5
-# Window rules accept dim_behind too: https://docs.noctalia.dev/umbriel/window-rules-appearance/#dim-behind
-
-# Keep notifications visible locally but absent from screenshots and recordings.
-# https://docs.noctalia.dev/umbriel/layer-rules/#hide-a-layer-from-screenshots
-# [[layer_rule]]
-# match.namespace = "^noctalia-notification$"
-# block_capture = true
+duration_ms = 150
+curve = "easeout"

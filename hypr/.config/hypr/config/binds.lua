@@ -44,6 +44,7 @@ hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd("hyprctl kill"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + S", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+hl.bind(mainMod .. " + Ctrl + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
 hl.bind(
     mainMod .. " + grave",
     layout_bind({
@@ -55,8 +56,19 @@ hl.bind(
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo())
 -- Change focus
 -- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
+hl.bind(
+    mainMod .. " + H",
+    layout_bind({
+        dwindle = hl.dsp.focus({ direction = "left" }),
+        scrolling = hl.dsp.layout("focus l"),
+    })
+)
+hl.bind(mainMod .. " + L",
+    layout_bind({
+        dwindle = hl.dsp.focus({ direction = "right" }),
+        scrolling = hl.dsp.layout("focus r"),
+    })
+)
 hl.bind(
     mainMod .. " + K",
     layout_bind({
@@ -214,12 +226,14 @@ for i = 1, 10 do
 end
 
 -- Move to adjacent workspaces and next empty on a given monitor
-hl.bind(mainMod .. " + CONTROL + Right", hl.dsp.focus({ workspace = "m+1" }))
-hl.bind(mainMod .. " + CONTROL + Left", hl.dsp.focus({ workspace = "m-1" }))
+hl.bind(mainMod .. " + Right", hl.dsp.focus({ workspace = "m+1" }))
+hl.bind(mainMod .. " + Left", hl.dsp.focus({ workspace = "m-1" }))
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "m+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "m-1" }))
 
 -- Special workspace (scratchpad)
 hl.bind(mainMod .. " + SHIFT + bracketright", hl.dsp.window.move({ workspace = "special" }))
 hl.bind(mainMod .. " + bracketright", hl.dsp.workspace.toggle_special())
+
+-- toggle monitor
 hl.bind(mainMod .. " + F12", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle-monitor.sh"))

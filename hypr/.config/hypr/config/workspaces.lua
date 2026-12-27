@@ -1,17 +1,17 @@
 -- Workspace rules wiki https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 hl.workspace_rule({
-	workspace = "1",
-	monitor = "desc:BNQ BenQ GW2780 R4N0461001Q",
-	default_name = "web",
-	default = true,
-	persistent = true,
-	layout = "scrolling",
+    workspace = "1",
+    monitor = "desc:BNQ BenQ GW2780 R4N0461001Q",
+    default_name = "web",
+    default = true,
+    persistent = true,
+    layout = "scrolling",
 })
 hl.workspace_rule({
-	workspace = "2",
-	monitor = "desc:BNQ BenQ GW2780 R4N0461001Q",
-	default_name = "code",
-	persistent = true,
+    workspace = "2",
+    monitor = "desc:BNQ BenQ GW2780 R4N0461001Q",
+    default_name = "code",
+    persistent = true,
 })
 hl.workspace_rule({ workspace = "3", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q", persistent = true })
 hl.workspace_rule({ workspace = "4", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q", persistent = true })

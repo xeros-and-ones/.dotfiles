@@ -467,7 +467,7 @@ wallpaper_scheme = "faithful"
 
     [theme.templates]
     builtin_ids = [ "btop", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
-    community_ids = [ "gimp", "hyprtoolkit", "bat", "fzf", "lazygit", "zellij" ]
+    community_ids = [ "hyprtoolkit", "bat", "fzf", "lazygit", "zellij" ]
 
 [wallpaper]
 directory = "/home/xero/Pictures/Walls/Catppuccin"
