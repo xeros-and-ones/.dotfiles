@@ -501,7 +501,7 @@ style = "red bold"
 stashed = '[\\$${count}](bold purple) '
 ahead = "[⇡${count}](yellow bold) "
 behind = "⇣${count} "
-up_to_date = "[✔](bold bright-green) "
+up_to_date = ""
 diverged = "⇕⇡${ahead_count}⇣${behind_count} "
 conflicted = "=${count} "
 deleted = "✘${count} "
