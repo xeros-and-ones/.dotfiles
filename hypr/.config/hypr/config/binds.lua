@@ -40,7 +40,6 @@ end
 ---------------------------
 
 -- Window manipulation
-hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd("hyprctl kill"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + S", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
@@ -56,6 +55,19 @@ hl.bind(
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo())
 -- Change focus
 -- Move focus with mainMod + arrow keys
+hl.bind(
+    mainMod .. " + Left",
+    layout_bind({
+        dwindle = hl.dsp.focus({ direction = "left" }),
+        scrolling = hl.dsp.layout("focus l"),
+    })
+)
+hl.bind(mainMod .. " + Right",
+    layout_bind({
+        dwindle = hl.dsp.focus({ direction = "right" }),
+        scrolling = hl.dsp.layout("focus r"),
+    })
+)
 hl.bind(
     mainMod .. " + H",
     layout_bind({
@@ -157,22 +169,23 @@ end, { repeating = true })
 ---- LAUNCHER ----
 ------------------
 
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(launchPrefix .. TERMINAL))
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(launchPrefix .. TORRENT))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER))
-hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER_2))
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(launchPrefix .. EDITOR))
-hl.bind(mainMod .. " + KP_ENTER", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
-hl.bind("XF86Calculator", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(launchPrefix .. BROWSER .. " --profile-directory='Default'"))
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(launchPrefix .. BROWSER .. " --profile-directory='Profile 3'"))
-hl.bind(mainMod .. " + backspace", hl.dsp.exec_cmd(launchPrefix .. SYS_MONITOR))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(TERMINAL))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(TORRENT))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(FILE_MANAGER))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(FILE_MANAGER_2))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(EDITOR))
+hl.bind(mainMod .. " + KP_ENTER", hl.dsp.exec_cmd(CALCULATOR))
+hl.bind("XF86Calculator", hl.dsp.exec_cmd(CALCULATOR))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(BROWSER .. " --profile-directory='Default'"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(BROWSER .. " --profile-directory='Profile 3'"))
+hl.bind(mainMod .. " + backspace", hl.dsp.exec_cmd(SYS_MONITOR))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(noctCall .. "settings-toggle"))
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"))
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher /emo"))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(noctCall .. "session lock"))
-hl.bind(mainMod .. " + Ctrl + Escape", hl.dsp.exec_cmd(noctCall .. "session lock-and-suspend"))
+hl.bind(mainMod .. " + Ctrl + Escape", hl.dsp.exec_cmd(noctCall .. "panel-toggle session"))
+hl.bind(mainMod .. " + Ctrl + Shift + Escape", hl.dsp.exec_cmd(noctCall .. "session lock-and-suspend"))
 hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd(noctCall .. "panel-toggle session"))
 
 ---------------------------
@@ -226,8 +239,8 @@ for i = 1, 10 do
 end
 
 -- Move to adjacent workspaces and next empty on a given monitor
-hl.bind(mainMod .. " + Right", hl.dsp.focus({ workspace = "m+1" }))
-hl.bind(mainMod .. " + Left", hl.dsp.focus({ workspace = "m-1" }))
+hl.bind(mainMod .. " + Ctrl + Right", hl.dsp.focus({ workspace = "m+1" }))
+hl.bind(mainMod .. " + Ctrl + Left", hl.dsp.focus({ workspace = "m-1" }))
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "m+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "m-1" }))
 

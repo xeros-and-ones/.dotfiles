@@ -16,7 +16,7 @@ follow_symlinks = true
 
 [aws]
 format = 'on [$symbol($profile )(\($region\) )(\[$duration\] )]($style)'
-symbol = "☁️  "
+symbol = " "
 style = "bold yellow"
 disabled = false
 expiration_symbol = "X"
@@ -28,7 +28,7 @@ force_display = false
 
 [azure]
 format = "on [$symbol($subscription)]($style) "
-symbol = "󰠅 "
+symbol = " "
 style = "blue bold"
 disabled = true
 
@@ -51,7 +51,7 @@ style = "red bold"
 [buf]
 format = "with [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🐃 "
+symbol = " "
 style = "bold blue"
 disabled = false
 detect_extensions = []
@@ -61,7 +61,7 @@ detect_folders = []
 [bun]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🥟 "
+symbol = " "
 style = "bold red"
 disabled = false
 detect_extensions = []
@@ -72,7 +72,7 @@ detect_folders = []
 format = "via [$symbol($version(-$name) )]($style)"
 version_format = "v${raw}"
 style = "149 bold"
-symbol = "C "
+symbol = " "
 disabled = false
 detect_extensions = ["c", "h"]
 detect_files = []
@@ -149,7 +149,7 @@ disabled = false
 [cmake]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "△ "
+symbol = " "
 style = "bold blue"
 disabled = false
 detect_extensions = []
@@ -168,7 +168,7 @@ min_time_to_notify = 45000
 [cobol]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "⚙️ "
+symbol = " "
 style = "bold blue"
 disabled = false
 detect_extensions = ["cbl", "cob", "CBL", "COB"]
@@ -178,7 +178,7 @@ detect_folders = []
 [conda]
 truncation_length = 1
 format = "via [$symbol$environment]($style) "
-symbol = "🅒 "
+symbol = " "
 style = "green bold"
 ignore_base = true
 detect_env_vars = ["!PIXI_ENVIRONMENT_NAME"]
@@ -186,7 +186,7 @@ disabled = false
 
 [container]
 format = '[$symbol \[$name\]]($style) '
-symbol = "⬢"
+symbol = " "
 style = "red bold dimmed"
 disabled = false
 
@@ -194,7 +194,7 @@ disabled = false
 format = "via [$symbol($version(-$name) )]($style)"
 version_format = "v${raw}"
 style = "149 bold"
-symbol = "C++ "
+symbol = " "
 disabled = true
 detect_extensions = [
   "cpp",
@@ -227,7 +227,7 @@ commands = [
 [crystal]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🔮 "
+symbol = " "
 style = "bold red"
 disabled = false
 detect_extensions = ["cr"]
@@ -247,7 +247,7 @@ detect_folders = []
 [dart]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🎯 "
+symbol = " "
 style = "bold blue"
 disabled = false
 detect_extensions = ["dart"]
@@ -257,7 +257,7 @@ detect_folders = [".dart_tool"]
 [deno]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🦕 "
+symbol = " "
 style = "green bold"
 disabled = false
 detect_extensions = []
@@ -282,7 +282,7 @@ format = "[$path]($style)[$read_only]($read_only_style) "
 repo_root_format = "[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
 style = "cyan bold"
 disabled = false
-read_only = "🔒"
+read_only = "󰌾"
 read_only_style = "red"
 truncation_symbol = ""
 home_symbol = "~"
@@ -290,7 +290,7 @@ use_os_path_sep = true
 
 [direnv]
 format = "[$symbol$loaded/$allowed]($style) "
-symbol = "direnv "
+symbol = " direnv "
 style = "bold bright-yellow"
 disabled = true
 detect_extensions = []
@@ -304,7 +304,7 @@ loaded_msg = "loaded"
 unloaded_msg = "not loaded"
 
 [docker_context]
-symbol = "🐳 "
+symbol = " "
 style = "blue bold"
 format = "via [$symbol$context]($style) "
 only_with_files = true
@@ -322,7 +322,7 @@ detect_folders = []
 [dotnet]
 format = "via [$symbol($version )(🎯 $tfm )]($style)"
 version_format = "v${raw}"
-symbol = ".NET "
+symbol = " "
 style = "blue bold"
 heuristic = true
 disabled = false
@@ -339,7 +339,7 @@ detect_folders = []
 [elixir]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "💧 "
+symbol = " "
 style = "bold purple"
 disabled = false
 detect_extensions = []
@@ -349,7 +349,7 @@ detect_folders = []
 [elm]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🌳 "
+symbol = " "
 style = "cyan bold"
 disabled = false
 detect_extensions = ["elm"]
@@ -361,7 +361,7 @@ detect_folders = ["elm-stuff"]
 [erlang]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = " "
+symbol = " "
 style = "bold red"
 disabled = false
 detect_extensions = []
@@ -371,7 +371,7 @@ detect_folders = []
 [fennel]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🧅 "
+symbol = " "
 style = "bold green"
 disabled = true
 detect_extensions = ["fnl"]
@@ -386,7 +386,7 @@ disabled = false
 [fortran]
 format = "via [$symbol($version(-$name) )]($style)"
 version_format = "${raw}"
-symbol = "🅵  "
+symbol = " "
 style = "bold purple"
 disabled = false
 detect_extensions = [
@@ -428,7 +428,7 @@ commands = [
 
 [fossil_branch]
 format = "on [$symbol$branch]($style) "
-symbol = " "
+symbol = " "
 style = "bold purple"
 truncation_length = 9223372036854775807
 truncation_symbol = "…"
@@ -443,7 +443,7 @@ disabled = true
 
 [gcloud]
 format = 'on [$symbol$account(@$domain)(\($region\))]($style) '
-symbol = "☁️  "
+symbol = "󱇶 "
 style = "bold blue"
 disabled = false
 detect_env_vars = []
@@ -454,7 +454,7 @@ detect_env_vars = []
 
 [git_branch]
 format = "on [$symbol$branch(:$remote_branch)]($style) "
-symbol = " "
+symbol = " "
 style = "bold yellow"
 truncation_length = 9223372036854775807
 truncation_symbol = "…"
@@ -471,7 +471,7 @@ format = '[\($hash$tag\)]($style) '
 style = "green bold"
 only_detached = true
 disabled = false
-tag_symbol = " 🏷  "
+tag_symbol = '  '
 tag_disabled = true
 tag_max_candidates = 0
 
@@ -506,7 +506,7 @@ diverged = "⇕⇡${ahead_count}⇣${behind_count} "
 conflicted = "=${count} "
 deleted = "✘${count} "
 renamed = "»${count} "
-modified = "!${count} "
+modified = "[!${count}](red bold) "
 staged = "[+${count}](green bold) "
 untracked = "?${count} "
 typechanged = ""
@@ -525,7 +525,7 @@ use_git_executable = false
 [gleam]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "⭐ "
+symbol = " "
 style = "bold #FFAFF3"
 disabled = false
 detect_extensions = ["gleam"]
@@ -535,7 +535,7 @@ detect_folders = []
 [golang]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🐹 "
+symbol = " "
 style = "bold cyan"
 disabled = false
 not_capable_style = "bold red"
@@ -554,7 +554,7 @@ detect_folders = ["Godeps"]
 [gradle]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🅶 "
+symbol = " "
 style = "bold bright-cyan"
 disabled = false
 recursive = false
@@ -564,14 +564,14 @@ detect_folders = ["gradle"]
 
 [guix_shell]
 format = "via [$symbol]($style) "
-symbol = "🐃 "
+symbol = " "
 style = "yellow bold"
 disabled = false
 
 [haskell]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "λ "
+symbol = " "
 style = "bold purple"
 disabled = false
 detect_extensions = ["hs", "cabal", "hs-boot"]
@@ -581,7 +581,7 @@ detect_folders = []
 [haxe]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "⌘ "
+symbol = " "
 style = "bold fg:202"
 disabled = false
 detect_extensions = ["hx", "hxml"]
@@ -591,7 +591,7 @@ detect_folders = [".haxelib", "haxe_libraries"]
 [helm]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "⎈ "
+symbol = " "
 style = "bold white"
 disabled = false
 detect_extensions = []
@@ -599,7 +599,7 @@ detect_files = ["helmfile.yaml", "Chart.yaml"]
 detect_folders = []
 
 [hg_branch]
-symbol = " "
+symbol = " "
 style = "bold purple"
 format = "on [$symbol$branch(:$topic)]($style) "
 truncation_length = 9223372036854775807
@@ -621,7 +621,7 @@ disabled = true
 
 [hostname]
 ssh_only = true
-ssh_symbol = "🌐 "
+ssh_symbol = " "
 trim_at = "."
 detect_env_vars = []
 format = "[$ssh_symbol$hostname]($style) in "
@@ -635,7 +635,7 @@ disabled = false
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
 style = "red dimmed"
-symbol = "☕ "
+symbol = " "
 detect_extensions = ["java", "class", "jar", "gradle", "clj", "cljc"]
 detect_files = [
   "pom.xml",
@@ -651,7 +651,7 @@ detect_folders = []
 
 [jj_bookmark]
 format = 'on [$symbol$bookmark(@$remote)$diverged( \(+$overflow_count others\))]($style) '
-symbol = " "
+symbol = " "
 style = "bold purple"
 truncation_length = 65535
 truncation_symbol = "…"
@@ -703,7 +703,7 @@ disabled = false
 [julia]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "ஃ "
+symbol = " "
 style = "bold purple"
 disabled = false
 detect_extensions = ["jl"]
@@ -713,7 +713,7 @@ detect_folders = []
 [kotlin]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🅺 "
+symbol = " "
 style = "bold blue"
 kotlin_binary = "kotlin"
 disabled = false
@@ -722,7 +722,7 @@ detect_files = []
 detect_folders = []
 
 [kubernetes]
-symbol = "☸ "
+symbol = "󱃾 "
 format = '[$symbol$context( \($namespace\))]($style) in '
 style = "cyan bold"
 disabled = true
@@ -748,7 +748,7 @@ disabled = true
 [lua]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🌙 "
+symbol = " "
 style = "bold blue"
 lua_binary = "lua"
 disabled = false
@@ -759,7 +759,7 @@ detect_folders = ["lua"]
 [maven]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🅼 "
+symbol = " "
 style = "bold bright-cyan"
 disabled = false
 recursive = false
@@ -771,14 +771,14 @@ detect_folders = [".mvn"]
 threshold = 75
 format = "via $symbol[$ram( | $swap)]($style) "
 style = "white bold dimmed"
-symbol = "🐏 "
+symbol = "󰍛 "
 disabled = true
 
 [meson]
 truncation_length = 4294967295
 truncation_symbol = "…"
 format = "via [$symbol$project]($style) "
-symbol = "⬢ "
+symbol = "󰔷 "
 style = "blue bold"
 disabled = false
 
@@ -800,7 +800,7 @@ unhealthy_symbol = "unhealthy"
 
 [mojo]
 format = "with [$symbol($version )]($style)"
-symbol = "🔥 "
+symbol = "󰈸 "
 style = "bold 208"
 disabled = false
 detect_extensions = ["mojo", "🔥"]
@@ -809,20 +809,20 @@ detect_folders = []
 
 [nats]
 format = "[$symbol($name )]($style)"
-symbol = "✉️ "
+symbol = " "
 style = "bold purple"
 disabled = true
 
 [netns]
 format = '[$symbol \[$name\]]($style) '
-symbol = "🛜"
+symbol = "󰛳 "
 style = "blue bold dimmed"
 disabled = false
 
 [nim]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "👑 "
+symbol = " "
 style = "yellow bold"
 disabled = false
 detect_extensions = ["nim", "nims", "nimble"]
@@ -831,7 +831,7 @@ detect_folders = []
 
 [nix_shell]
 format = 'via [$symbol$state( \($name\))]($style) '
-symbol = "❄️  "
+symbol = " "
 style = "bold blue"
 impure_msg = "impure"
 pure_msg = "pure"
@@ -865,7 +865,7 @@ format = 'via [$symbol($version )(\($switch_indicator$switch_name\) )]($style)'
 version_format = "v${raw}"
 global_switch_indicator = ""
 local_switch_indicator = "*"
-symbol = "🐫 "
+symbol = " "
 style = "bold yellow"
 disabled = false
 detect_extensions = ["opam", "ml", "mli", "re", "rei"]
@@ -875,7 +875,7 @@ detect_folders = ["_opam", "esy.lock"]
 [odin]
 format = "via [$symbol($version )]($style)"
 show_commit = false
-symbol = "Ø "
+symbol = "󰟢 "
 style = "bold bright-blue"
 disabled = false
 detect_extensions = ["odin"]
@@ -885,7 +885,7 @@ detect_folders = []
 [opa]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🪖 "
+symbol = " "
 style = "bold blue"
 disabled = false
 detect_extensions = ["rego"]
@@ -894,7 +894,7 @@ detect_folders = []
 
 [openstack]
 format = 'on [$symbol$cloud(\($project\))]($style) '
-symbol = "☁️  "
+symbol = " "
 style = "bold yellow"
 disabled = false
 
@@ -904,71 +904,71 @@ style = "bold white"
 disabled = true
 
 [os.symbols]
-AIX = "➿ "
-Alpaquita = "🔔 "
-AlmaLinux = "💠 "
-Alpine = "🏔️ "
-ALTLinux = "Ⓐ "
-Amazon = "🙂 "
-Android = "🤖 "
-AOSC = "🐱 "
-Arch = "🎗️ "
-Artix = "🎗️ "
-Bazzite = "🎮 "
-Bluefin = "🐟 "
-CachyOS = "🎗️ "
-CentOS = "💠 "
-Debian = "🌀 "
-Elementary = "🍏 "
-DragonFly = "🐉 "
-Emscripten = "🔗 "
-EndeavourOS = "🚀 "
-Fedora = "🎩 "
-FreeBSD = "😈 "
-Garuda = "🦅 "
-Gentoo = "🗜️ "
-HardenedBSD = "🛡️ "
-Hurd = "🐂 "
-Illumos = "🐦 "
-Ios = "📱 "
-InstantOS = "⏲️ "
-Kali = "🐉 "
-KDENeon = "⚛️ "
-Linux = "🐧 "
-Mabox = "📦 "
-Macos = "🍎 "
-Manjaro = "🥭 "
-Mariner = "🌊 "
-MidnightBSD = "🌘 "
-Mint = "🌿 "
-NetBSD = "🚩 "
-NixOS = "❄️ "
-Nobara = "🎩 "
-OpenBSD = "🐡 "
-OpenCloudOS = "☁️ "
-openEuler = "🦉 "
-openSUSE = "🦎 "
-OracleLinux = "🦴 "
-PikaOS = "🐤 "
-Pop = "🍭 "
-Raspbian = "🍓 "
-Redhat = "🎩 "
-RedHatEnterprise = "🎩 "
-RockyLinux = "💠 "
-Redox = "🧪 "
-Solus = "⛵ "
-SUSE = "🦎 "
-Ubuntu = "🎯 "
-Ultramarine = "🔷 "
-Unknown = "❓ "
-Uos = "🐲 "
-Void = " "
-Windows = "🪟 "
-Zorin = "🔹 "
+AIX = " "
+AlmaLinux = " "
+Alpaquita = " "
+Alpine = " "
+ALTLinux = " "
+Amazon = " "
+Android = " "
+AOSC = " "
+Arch = " "
+Artix = " "
+Bazzite = " "
+Bluefin = " "
+CachyOS = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Elementary = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = " "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Hurd = " "
+Illumos = " "
+InstantOS = " "
+Ios = "󰀷 "
+Kali = " "
+KDENeon = " "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+Nobara = " "
+OpenBSD = " "
+OpenCloudOS = " "
+openEuler = " "
+openSUSE = " "
+OracleLinux = "󰺡 "
+PikaOS = " "
+Pop = " "
+Raspbian = " "
+Redhat = "󱄛 "
+RedHatEnterprise = "󱄛 "
+Redox = "󰀘 "
+RockyLinux = " "
+Solus = " "
+SUSE = " "
+Ubuntu = " "
+Ultramarine = " "
+Unknown = " "
+Uos = " "
+Void = " "
+Windows = "󰍲 "
+Zorin = " "
 
 [package]
 format = "is [$symbol$version]($style) "
-symbol = "📦 "
+symbol = "󰏗 "
 style = "208 bold"
 display_private = false
 disabled = false
@@ -977,7 +977,7 @@ version_format = "v${raw}"
 [perl]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🐪 "
+symbol = " "
 style = "149 bold"
 disabled = false
 detect_extensions = ["pl", "pm", "pod"]
@@ -995,7 +995,7 @@ detect_folders = []
 [php]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🐘 "
+symbol = " "
 style = "147 bold"
 disabled = false
 detect_extensions = ["php"]
@@ -1003,7 +1003,7 @@ detect_files = ["composer.json", ".php-version"]
 detect_folders = []
 
 [pijul_channel]
-symbol = " "
+symbol = " "
 style = "bold purple"
 format = "on [$symbol$channel]($style) "
 truncation_length = 9223372036854775807
@@ -1015,7 +1015,7 @@ pixi_binary = ["pixi"]
 show_default_environment = true
 format = 'via [$symbol($version )(\($environment\) )]($style)'
 version_format = "v${raw}"
-symbol = "🧚 "
+symbol = "󰏗 "
 style = "yellow bold"
 disabled = false
 detect_extensions = []
@@ -1025,7 +1025,7 @@ detect_folders = []
 [pulumi]
 format = "via [$symbol($username@)$stack]($style) "
 version_format = "v${raw}"
-symbol = " "
+symbol = " "
 style = "bold 5"
 disabled = false
 search_upwards = true
@@ -1033,7 +1033,7 @@ search_upwards = true
 [purescript]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "<=> "
+symbol = " "
 style = "bold white"
 disabled = false
 detect_extensions = ["purs"]
@@ -1047,7 +1047,7 @@ python_binary = [["python"], ["python3"], ["python2"]]
 format = 'via [${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
 version_format = "v${raw}"
 style = "yellow bold"
-symbol = "🐍 "
+symbol = " "
 disabled = false
 detect_extensions = ["py", "ipynb"]
 detect_files = [
@@ -1076,7 +1076,7 @@ detect_folders = []
 [raku]
 format = "via [$symbol($version-$vm_version )]($style)"
 version_format = "${raw}"
-symbol = "🦋 "
+symbol = "󱖊 "
 style = "149 bold"
 disabled = false
 detect_extensions = ["p6", "pm6", "pod6", "raku", "rakumod"]
@@ -1086,7 +1086,7 @@ detect_folders = []
 [red]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🔺 "
+symbol = "󱍼 "
 style = "red bold"
 disabled = false
 detect_extensions = ["red", "reds"]
@@ -1097,7 +1097,7 @@ detect_folders = []
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
 style = "blue bold"
-symbol = "📐 "
+symbol = "󰟔 "
 disabled = false
 detect_extensions = ["R", "Rd", "Rmd", "Rproj", "Rsx"]
 detect_files = ["DESCRIPTION"]
@@ -1106,7 +1106,7 @@ detect_folders = [".Rproj.user"]
 [ruby]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "💎 "
+symbol = " "
 style = "bold red"
 disabled = false
 detect_extensions = ["rb"]
@@ -1117,7 +1117,7 @@ detect_variables = ["RUBY_VERSION", "RBENV_VERSION"]
 [rust]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🦀 "
+symbol = "󱘗 "
 style = "bold red"
 disabled = false
 detect_extensions = ["rs"]
@@ -1129,7 +1129,7 @@ format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
 disabled = false
 style = "red bold"
-symbol = "🆂 "
+symbol = " "
 detect_extensions = ["sbt", "scala"]
 detect_files = [".scalaenv", ".sbtenv", "build.sbt"]
 detect_folders = [".metals"]
@@ -1170,14 +1170,14 @@ disabled = true
 [shlvl]
 threshold = 2
 format = "[$symbol$shlvl]($style) "
-symbol = "↕️  "
+symbol = "󰹍 "
 repeat = false
 repeat_offset = 0
 style = "bold yellow"
 disabled = true
 
 [singularity]
-symbol = ""
+symbol = " "
 format = '[$symbol\[$env\]]($style) '
 style = "blue bold dimmed"
 disabled = false
@@ -1187,7 +1187,7 @@ format = "via [$symbol($version)]($style)"
 version_format = "v${major}.${minor}.${patch}"
 disabled = false
 style = "bold blue"
-symbol = "S "
+symbol = " "
 compiler = ["solc"]
 detect_extensions = ["sol"]
 detect_files = []
@@ -1196,13 +1196,13 @@ detect_folders = []
 [spack]
 truncation_length = 1
 format = "via [$symbol$environment]($style) "
-symbol = "🅢 "
+symbol = " "
 style = "blue bold"
 disabled = false
 
 [status]
 format = "[$symbol$status]($style) "
-symbol = "❌"
+symbol = " "
 success_symbol = ""
 not_executable_symbol = "🚫"
 not_found_symbol = "🔍"
@@ -1218,7 +1218,7 @@ disabled = true
 
 [sudo]
 format = "[as $symbol]($style)"
-symbol = "🧙 "
+symbol = " "
 style = "bold blue"
 allow_windows = false
 disabled = true
@@ -1227,7 +1227,7 @@ use_legacy_check = false
 [swift]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "🐦 "
+symbol = " "
 style = "bold 202"
 disabled = false
 detect_extensions = ["swift"]
@@ -1237,7 +1237,7 @@ detect_folders = []
 [terraform]
 format = "via [$symbol$workspace]($style) "
 version_format = "v${raw}"
-symbol = "💠 "
+symbol = " "
 style = "bold 105"
 disabled = false
 detect_extensions = ["tf", "tofu", "tfplan", "tfstate"]
@@ -1256,7 +1256,7 @@ time_range = "-"
 [typst]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "t "
+symbol = " "
 style = "bold #0093A7"
 disabled = false
 detect_extensions = ["typ"]
@@ -1276,7 +1276,7 @@ disabled = false
 [vagrant]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "⍱ "
+symbol = " "
 style = "cyan bold"
 disabled = false
 detect_extensions = []
@@ -1301,7 +1301,7 @@ disabled = false
 [vlang]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "V "
+symbol = " "
 style = "blue bold"
 disabled = false
 detect_extensions = ["v"]
@@ -1311,7 +1311,7 @@ detect_folders = []
 [xmake]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "△ "
+symbol = " "
 style = "bold green"
 disabled = false
 detect_extensions = []
@@ -1321,7 +1321,7 @@ detect_folders = []
 [zig]
 format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
-symbol = "↯ "
+symbol = " "
 style = "bold yellow"
 disabled = false
 detect_extensions = ["zig"]

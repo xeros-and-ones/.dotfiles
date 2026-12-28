@@ -585,7 +585,7 @@
 
  ;; Search
  "M-f" #'consult-ripgrep
- "C-s" #'consult-line
+ "C-s" #'+default/search-buffer
 
  "M-p"   (λ! (projectile-invalidate-cache nil) (projectile-find-file))
  ;; Macros
