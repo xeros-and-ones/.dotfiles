@@ -256,9 +256,3 @@ hl.window_rule({
     border_size = 0,
     rounding = 0
 })
-
-hl.window_rule({
-    match = { class = "^()$", title = "^()$" },
-    no_blur = false,
-    no_initial_focus = true,
-})

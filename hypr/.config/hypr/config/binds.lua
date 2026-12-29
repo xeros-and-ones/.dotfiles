@@ -226,6 +226,8 @@ hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd(noctCall .. "panel-toggle clipboa
 -- Notifications
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center notifications"))
 
+hl.bind("Ctrl_R + Shift_R", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
+
 -------------------------------
 ---- WORKSPACES & MONITORS ----
 -------------------------------

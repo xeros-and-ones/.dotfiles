@@ -15,7 +15,13 @@ hl.workspace_rule({
 })
 hl.workspace_rule({ workspace = "3", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q", persistent = true })
 hl.workspace_rule({ workspace = "4", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q", persistent = true })
-hl.workspace_rule({ workspace = "5", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q", persistent = true })
+hl.workspace_rule({
+    workspace = "5",
+    monitor = "desc:BNQ BenQ GW2780 R4N0461001Q",
+    persistent = true,
+    layout =
+    "scrolling"
+})
 hl.workspace_rule({ workspace = "6", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q" })
 hl.workspace_rule({ workspace = "7", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q" })
 hl.workspace_rule({ workspace = "8", monitor = "desc:BNQ BenQ GW2780 R4N0461001Q" })

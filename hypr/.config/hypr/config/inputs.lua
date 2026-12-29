@@ -2,12 +2,13 @@
 
 hl.config({
     input = {
-        kb_layout = "us,ara",
+        kb_layout = "us,eg",
         kb_variant = "",
         kb_model = "",
-        kb_options = "caps:escape,grp:ralt_rshift_toggle",
+        kb_options = "caps:escape",
         kb_rules = "",
         numlock_by_default = true,
+        resolve_binds_by_sym = true,
 
         follow_mouse = 0,
         accel_profile = "flat",
