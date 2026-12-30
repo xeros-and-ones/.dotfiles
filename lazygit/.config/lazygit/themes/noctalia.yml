@@ -1,28 +1,28 @@
 gui:
   theme:
     activeBorderColor:
-      - "#ffc799"
+      - "#76946a"
       - bold
     inactiveBorderColor:
-      - "#99ffe4"
+      - "#c0a36e"
     searchingActiveBorderColor:
-      - "#fbadff"
+      - "#7e9cd8"
       - bold
     optionsTextColor:
-      - "#a0a0a0"
+      - "#717c7c"
     selectedLineBgColor:
-      - "#262626"
+      - "#333343"
     inactiveViewSelectedLineBgColor:
       - bold
     cherryPickedCommitFgColor:
-      - "#a0a0a0"
+      - "#717c7c"
     cherryPickedCommitBgColor:
-      - "#fbadff"
+      - "#7e9cd8"
     markedBaseCommitFgColor:
-      - "#fbadff"
+      - "#7e9cd8"
     markedBaseCommitBgColor:
-      - "#ff8080"
+      - "#c34043"
     unstagedChangesColor:
-      - "#ff8080"
+      - "#c34043"
     defaultFgColor:
-      - "#ffffff"
+      - "#c8c093"

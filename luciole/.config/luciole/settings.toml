@@ -29,6 +29,7 @@ show_preview = false
 show_sidebar = true
 sidebar_width = 160
 size_column_width = 87
+terminal_command = "kitty"
 thumbnail_policy = "all"
 toolbar_order = [
     "sidebar",
