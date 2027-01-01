@@ -2,8 +2,7 @@
 
 require("config.animations")
 require("config.autostart")
-require("config.colors")
-require("config.ui")
+require("config.general")
 require("config.environment")
 require("config.inputs")
 require("config.binds")

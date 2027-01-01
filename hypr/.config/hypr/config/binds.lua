@@ -4,7 +4,8 @@ local launchPrefix = "uwsm app -- " -- if you are not using UWSM, make this empt
 
 -- Hyprland default apps
 
-TERMINAL = "kitty"
+TERMINAL = "alacritty"
+TERMINAL_2 = "kitty"
 FILE_MANAGER_2 = "luciole"
 FILE_MANAGER = "dolphin"
 BROWSER = "helium-browser"
@@ -170,6 +171,7 @@ end, { repeating = true })
 ------------------
 
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(TERMINAL))
+hl.bind(mainMod .. " + Shift + X", hl.dsp.exec_cmd(TERMINAL_2))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(TORRENT))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(FILE_MANAGER))
 hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(FILE_MANAGER_2))
